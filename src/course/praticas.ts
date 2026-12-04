@@ -318,7 +318,7 @@ export const L_ETICA: Lesson = {
   title: 'Ética, moderação e boas práticas de segurança',
   summary: 'Viés e justiça, APIs de moderação e a lista de práticas de segurança de um provedor de modelos.',
   lab: { kind: 'guardrails' },
-  refs: ['openai-safety', 'openai-moderation', 'roadmap', 'owasp'],
+  refs: ['openai-safety', 'openai-moderation', 'hf-hub', 'roadmap', 'owasp'],
   steps: [
     {
       title: 'Viés e justiça',

@@ -17,7 +17,7 @@ export const M7: Module = {
           title: 'O problema N × M',
           text: `Sem um padrão, cada aplicação de IA (IDE, chat, agente) precisa de uma integração própria com cada sistema (GitHub, banco, Jira, seu ERP). N aplicações × M sistemas.
 
-O **MCP** define um protocolo comum: quem expõe dados e ferramentas escreve **um servidor MCP**, e qualquer aplicação que fale MCP consegue usá-lo. É a mesma ideia que o LSP trouxe para editores e linguagens.`,
+O **MCP** define um protocolo comum: quem expõe dados e ferramentas escreve **um servidor MCP**, e qualquer aplicação que fale MCP consegue usá-lo. A especificação cita a inspiração no "Language Server Protocol", que fez o mesmo para editores e linguagens.`,
         },
         {
           title: 'Host, cliente, servidor',
@@ -43,11 +43,11 @@ O laboratório é um inspetor ligado a um servidor simulado de notas de reunião
       title: 'Ferramentas, recursos e prompts',
       summary: 'Três primitivos com donos diferentes: o modelo decide ferramentas, a aplicação decide recursos, o usuário decide prompts.',
       lab: { kind: 'mcp' },
-      refs: ['mcp-intro', 'mcp-spec'],
+      refs: ['mcp-tools', 'mcp-resources', 'mcp-prompts', 'mcp-spec'],
       steps: [
         {
           title: 'Ferramentas (controladas pelo modelo)',
-          text: `\`tools/list\` devolve nome, descrição e \`inputSchema\` de cada ferramenta: o host repassa isso ao modelo, como no módulo Ferramentas. \`tools/call\` executa.
+          text: `"Tools in MCP are designed to be **model-controlled**": o modelo as descobre e chama. \`tools/list\` devolve nome, descrição e \`inputSchema\` de cada ferramenta: o host repassa isso ao modelo, como no módulo Ferramentas. \`tools/call\` executa.
 
 O resultado tem \`content\` (texto, imagem…) e, se a ferramenta declarou \`outputSchema\`, também \`structuredContent\`. Falha de execução volta como resultado com \`isError: true\`, para o modelo poder corrigir; ferramenta inexistente é erro de protocolo.`,
           goal: 'Liste as ferramentas e chame buscar_notas.',
@@ -56,7 +56,7 @@ O resultado tem \`content\` (texto, imagem…) e, se a ferramenta declarou \`out
         },
         {
           title: 'Recursos (controlados pela aplicação)',
-          text: `Recursos são dados identificados por **URI** (\`notas://reunioes/2026-12-02\`, \`file:///…\`): arquivos, registros, esquemas de banco. A **aplicação** decide o que anexar ao contexto, por exemplo deixando o usuário escolher, como anexar um arquivo.
+          text: `"Resources in MCP are designed to be **application-driven**, with host applications determining how to incorporate context based on their needs." São dados identificados por **URI** (\`notas://reunioes/2026-12-02\`, \`file:///…\`): arquivos, registros, esquemas de banco. A **aplicação** decide o que anexar ao contexto, por exemplo deixando o usuário escolher, como anexar um arquivo.
 
 \`resources/list\`, \`resources/templates/list\` (URIs com parâmetros) e \`resources/read\`.`,
           goal: 'Leia uma nota com resources/read.',
@@ -65,7 +65,7 @@ O resultado tem \`content\` (texto, imagem…) e, se a ferramenta declarou \`out
         },
         {
           title: 'Prompts (controlados pelo usuário)',
-          text: `Prompts são modelos reutilizáveis que o servidor oferece, com argumentos. Na interface viram comandos (por exemplo \`/resumir_reuniao\`). \`prompts/get\` devolve as mensagens já montadas.
+          text: `"Prompts are designed to be **user-controlled**": modelos reutilizáveis que o servidor oferece, com argumentos, para o usuário escolher. Na interface viram comandos (por exemplo \`/resumir_reuniao\`). \`prompts/get\` devolve as mensagens já montadas.
 
 Regra de bolso: **o modelo escolhe** ferramentas, **a aplicação escolhe** recursos, **o usuário escolhe** prompts.`,
           goal: 'Peça o prompt resumir_reuniao.',
@@ -79,7 +79,7 @@ Regra de bolso: **o modelo escolhe** ferramentas, **a aplicação escolhe** recu
       title: 'O protocolo sem estado e a entrada do usuário',
       summary: 'Em 2026-07-28 cada requisição se apresenta sozinha, e o servidor pede dados ao usuário devolvendo "input_required".',
       lab: { kind: 'mcp' },
-      refs: ['mcp-spec', 'mcp-intro'],
+      refs: ['mcp-spec', 'mcp-elicitation', 'mcp-deprecated', 'csharp-sdk', 'csharp-sdk-start', 'mcp-auth'],
       steps: [
         {
           title: 'Cada requisição se apresenta',
@@ -100,14 +100,14 @@ Sem os campos obrigatórios, o servidor responde **-32602** (Invalid params). Co
           title: 'Quando o servidor precisa perguntar',
           text: `A ferramenta \`criar_tarefa\` precisa de um prazo. Sem ele, o servidor não guarda estado nem abre um canal: devolve um resultado com \`resultType: "input_required"\`, a pergunta em \`inputRequests\` (um pedido de **elicitação** com schema do formulário) e um \`requestState\` opaco.
 
-O cliente pergunta ao usuário e **repete a chamada** com id novo, \`inputResponses\` e o mesmo \`requestState\`. Dados sensíveis (senhas, tokens) não vão por formulário: usam o modo URL.`,
+O cliente pergunta ao usuário e **repete a chamada** com id novo, \`inputResponses\` e o mesmo \`requestState\`. Dados sensíveis não vão por formulário: "Servers **MUST NOT** use form mode elicitation to request sensitive information such as passwords, API keys, access tokens, or payment credentials"; para isso existe o modo URL.`,
           goal: 'Crie uma tarefa sem prazo, responda à pergunta e conclua a chamada.',
           check: (s) => s.inputRequired && s.retried,
           solve: { inputRequired: true, retried: true },
         },
         {
           title: 'Como era antes',
-          text: `Na versão **2025-11-25** (agora legada), o cliente abria uma sessão com \`initialize\`, mandava \`notifications/initialized\`, e o servidor podia **enviar pedidos ao cliente** no meio de uma chamada (elicitação, sampling, roots). A versão nova trocou isso pelo padrão de várias idas e voltas e descontinuou *roots*, *sampling* e *logging*.
+          text: `Na versão **2025-11-25** (agora legada), o cliente abria uma sessão com \`initialize\`, mandava \`notifications/initialized\`, e o servidor podia **enviar pedidos ao cliente** no meio de uma chamada (elicitação, sampling, roots). A versão nova trocou isso pelo padrão de várias idas e voltas, e a página de recursos descontinuados lista *Roots*, *Sampling* e *Logging* como "Deprecated in" 2026-07-28 (continuam na especificação, mas novas implementações não devem adotá-los).
 
 Troque a versão no laboratório, abra a sessão e chame \`criar_tarefa\` sem prazo para ver o pedido vindo do servidor.`,
           goal: 'No modo legado, veja o servidor enviar elicitation/create.',
@@ -117,7 +117,7 @@ Troque a versão no laboratório, abra a sessão e chame \`criar_tarefa\` sem pr
         {
           title: 'Escrevendo um servidor',
           lab: null,
-          text: `Há SDKs oficiais para várias linguagens, incluindo C#. Um servidor stdio mínimo em .NET fica assim (esboço; confira na documentação do SDK a versão do protocolo suportada):
+          text: `Há SDKs oficiais para várias linguagens, incluindo C#: "The official C# SDK for the Model Context Protocol, enabling .NET applications, services, and libraries to implement and interact with MCP clients and servers." Um servidor stdio mínimo, no formato do guia de início do SDK (confira lá a versão do protocolo suportada):
 
 \`\`\`
 var builder = Host.CreateApplicationBuilder(args);
@@ -134,7 +134,7 @@ public static class NotasTools
 }
 \`\`\`
 
-Segurança: um servidor MCP é código de terceiros com acesso aos seus dados. Instale só de fontes confiáveis, dê o mínimo de permissão, e lembre que descrições de ferramentas e resultados podem carregar injeção de prompt. Servidores remotos usam OAuth.`,
+Segurança: um servidor MCP é código de terceiros com acesso aos seus dados. Instale só de fontes confiáveis, dê o mínimo de permissão, e lembre que descrições de ferramentas e resultados podem carregar injeção de prompt. Para servidores remotos, a especificação de autorização vale para transportes HTTP: "HTTP-based transport **SHOULD** conform to this specification."`,
         },
       ],
     },
@@ -166,12 +166,12 @@ migracao-efcore/
 └── assets/           ← modelos, arquivos de apoio
 \`\`\`
 
-É o jeito de dar ao agente o **conhecimento da sua equipe**: o passo a passo de uma migração segura, o formato do postmortem, as armadilhas do seu domínio. O formato é aberto e funciona em vários agentes.`,
+É o jeito de dar ao agente o **conhecimento da sua equipe**: o passo a passo de uma migração segura, o formato do postmortem, as armadilhas do seu domínio (exemplos nossos). "Agent Skills are a lightweight, open format", adotado por vários produtos de agentes.`,
         },
         {
           title: 'Três níveis',
-          text: `1. **Metadados** (nome e descrição, ~100 tokens por skill): carregados no início, para todas.
-2. **Corpo do SKILL.md**: carregado quando o agente decide ativar a skill. Recomendação: menos de 5 mil tokens.
+          text: `1. **Metadados**: "The name and description fields are loaded at startup for all skills", cerca de 100 tokens cada.
+2. **Corpo do SKILL.md**: carregado quando o agente decide ativar a skill. Recomendação da especificação: menos de 5 mil tokens.
 3. **Arquivos** em references/, scripts/, assets/: lidos (ou executados) só quando a tarefa pede.
 
 Assim dá para ter dezenas de skills instaladas gastando quase nada de contexto. Troque o pedido no laboratório e veja a barra.`,
@@ -221,7 +221,7 @@ O laboratório começa com um SKILL.md quebrado. Conserte à mão.`,
 3. **Ciclos de validação**: rode o script, confira a saída, corrija, repita.
 4. **Referências de um nível**: links diretos para arquivos em references/, sem cadeias de arquivos que apontam para outros.
 
-Mantenha abaixo de 500 linhas. O que for detalhe, vai para references/.`,
+"Keep your main SKILL.md under 500 lines. Move detailed reference material to separate files." E "Keep file references one level deep from SKILL.md."`,
         },
         {
           title: 'Testar a skill',

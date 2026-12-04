@@ -1,0 +1,27 @@
+name: Conferir citações nas fontes
+
+# Baixa as páginas citadas pelas aulas (versão .md das docs do Claude Code e da plataforma) e falha
+# se algum trecho literal em inglês não estiver mais lá. Roda separado do deploy porque as fontes mudam sem
+# mudança no curso: a falha avisa que uma aula precisa ser revista, sem travar a publicação.
+on:
+  push:
+    branches: [main]
+    paths: ['src/course/**', 'scripts/check-quotes.ts', '.github/workflows/quotes.yml']
+  schedule:
+    - cron: '17 9 * * 1' # segundas, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:quotes

@@ -11,7 +11,7 @@ export const L_CC_TERMINAL: Lesson = {
   title: 'Claude Code no terminal: sessões, atalhos e comandos',
   summary: 'O laço agêntico, onde o Claude Code roda, como abrir e retomar sessões e os atalhos do dia a dia.',
   lab: { kind: 'ccterm' },
-  refs: ['cc-how', 'cc-cli', 'cc-interactive', 'cc-commands', 'cc-checkpointing', 'roadmap-cc'],
+  refs: ['cc-how', 'cc-overview', 'cc-cli', 'cc-interactive', 'cc-commands', 'cc-checkpointing', 'roadmap-cc'],
   steps: [
     {
       title: 'Agente de código e o laço agêntico',
@@ -204,7 +204,7 @@ export const L_CC_ESCALA: Lesson = {
   id: 'claude-code-escala',
   title: 'Escalar com segurança: paralelismo e boas práticas',
   summary: 'Worktrees, agent teams e as proteções e práticas de segurança do Claude Code.',
-  refs: ['cc-worktrees', 'cc-agent-teams', 'cc-security', 'cc-permission-modes', 'roadmap-cc'],
+  refs: ['cc-worktrees', 'cc-agent-teams', 'cc-security', 'cc-permission-modes', 'cc-prompt-caching', 'roadmap-cc'],
   steps: [
     {
       title: 'Trabalho em paralelo',

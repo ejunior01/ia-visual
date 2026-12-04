@@ -26,15 +26,19 @@ export type Method = 'full' | 'lora' | 'qlora';
 
 /**
  * Memória aproximada para treinar (GB) um modelo de N bilhões de parâmetros.
- * full: pesos bf16 (2) + gradientes (2) + Adam fp32 com cópia mestre (12) ≈ 16 bytes/parâmetro.
- * lora: pesos congelados bf16 (2 bytes/param) + adaptadores com Adam.
+ * full: a conta do guia de memória do Hugging Face para precisão mista com AdamW:
+ *   pesos 6 bytes/param (fp16 + cópia fp32) + estados do Adam 8 + gradientes fp32 4 = 18 bytes/param.
+ * lora: pesos congelados bf16 (2 bytes/param) + adaptadores treinados com a mesma conta de 18 bytes.
  * qlora: pesos em 4 bits (~0,55 byte/param com escalas) + adaptadores.
  * Ativações não entram (dependem de lote e sequência).
  */
+/** Bytes por parâmetro no treino completo em precisão mista com AdamW (Hugging Face, model memory anatomy). */
+export const BYTES_FULL = 6 + 8 + 4;
+
 export function trainMemoryGB(paramsB: number, method: Method, loraParamsM = 40) {
   const P = paramsB * 1e9;
-  const adapters = loraParamsM * 1e6 * 16;
-  const bytes = method === 'full' ? P * 16 : method === 'lora' ? P * 2 + adapters : P * 0.55 + adapters;
+  const adapters = loraParamsM * 1e6 * BYTES_FULL;
+  const bytes = method === 'full' ? P * BYTES_FULL : method === 'lora' ? P * 2 + adapters : P * 0.55 + adapters;
   return bytes / 1e9;
 }
 

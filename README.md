@@ -48,7 +48,7 @@ Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógic
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` roda os testes, faz o build e publica no GitHub Pages a cada push na `main`. No repositório, ative **Settings → Pages → Source: GitHub Actions**.
+O workflow em `.github/workflows/pages.yml` roda os testes, faz o build e publica no GitHub Pages a cada push na `main`. No repositório, ative **Settings → Pages → Source: GitHub Actions**. Em repositório privado, o GitHub Pages exige um plano pago; num plano gratuito, torne o repositório público.
 
 ## Fontes e créditos
 
@@ -68,6 +68,18 @@ O módulo Modelos na prática, as aulas de bancos vetoriais e de ética e os pas
 
 As aulas novas do módulo Harness e Claude Code seguem o [roadmap Claude Code do roadmap.sh](https://roadmap.sh/claude-code) ([PDF](https://roadmap.sh/pdfs/roadmaps/claude-code.pdf)) e foram escritas a partir da documentação oficial: CLI, modo interativo, comandos, checkpoints, modos de permissão, configuração de modelo, custos, cache de prompt, *Extend Claude Code*, MCP, plugins, output styles, status line, worktrees, agent teams e segurança.
 
-Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista também a documentação, os guias e os papers citados em cada aula.
+Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista as 134 fontes: documentação, guias, artigos e papers.
+
+### Citações conferidas
+
+Toda afirmação técnica das aulas vem de uma fonte. Trechos citados ficam entre aspas, em inglês, como no original; simplificações, contas e exemplos nossos estão marcados como tais. Em dezembro de 2026 os módulos originais (M01 a M09, M11 e M12) foram auditados contra as fontes: números sem fonte saíram ou ganharam uma, e o que estava desatualizado foi corrigido (por exemplo, os modelos Claude 5.5 não aceitam mais `temperature`, `top_p` e `top_k`, e o orçamento fixo de pensamento deu lugar ao pensamento adaptativo).
+
+O script `scripts/check-quotes.ts` extrai cada citação em inglês das aulas, baixa as páginas listadas nas fontes daquela aula (a versão `.md` das docs do Claude e do Claude Code, o texto completo dos papers do arXiv) e falha se algum trecho não estiver mais lá:
+
+```bash
+npm run check:quotes
+```
+
+O workflow `.github/workflows/quotes.yml` roda essa checagem toda segunda-feira e a cada push que muda as aulas, separado do deploy: quando uma fonte muda, a falha aponta a aula a revisar sem travar a publicação.
 
 O visual é inspirado na estética de terminais e chuva de código da ficção científica dos anos 1990. Não usa nomes, personagens, falas nem marcas de nenhuma obra.

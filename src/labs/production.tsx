@@ -170,7 +170,7 @@ export function CostLab({ onState, params }: LabProps) {
         ))}
         <p className="lab-note muted" style={{ marginTop: 6 }}>Em produção, cada span registra tokens, custo, modelo, versão do prompt e erros (ex.: com OpenTelemetry).</p>
       </div>
-      <p className="lab-note muted">Preços e velocidades de exemplo. Leitura de cache a ~10% do preço de entrada e lote com ~50% de desconto são ordens de grandeza comuns; confira a tabela do seu provedor.</p>
+      <p className="lab-note muted">Preços e velocidades de exemplo. Os multiplicadores vêm da documentação do Claude: leitura de cache a 0,1× do preço de entrada e Batch API com custo 50% menor. Outros provedores têm tabelas próprias.</p>
     </Frame>
   );
 }

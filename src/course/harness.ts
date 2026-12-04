@@ -270,7 +270,7 @@ O comando \`/status\` mostra de onde cada configuração veio.`,
       title: 'Permissões: allow, ask e deny',
       summary: 'Modos de permissão, a sintaxe das regras e a ordem em que são avaliadas.',
       lab: { kind: 'permissions' },
-      refs: ['cc-permissions', 'cc-settings', 'cc-best'],
+      refs: ['cc-permissions', 'cc-permission-modes', 'cc-settings', 'cc-best'],
       steps: [
         {
           title: 'Os modos de permissão',
@@ -381,7 +381,7 @@ Se a checagem de tipos falhar, o Claude vê os erros e precisa corrigi-los antes
       id: 'claude-code-automacao',
       title: 'Subagentes, skills e claude -p',
       summary: 'Delegar com contexto limpo, empacotar procedimentos e rodar o Claude Code em scripts e no CI.',
-      refs: ['cc-subagents', 'cc-skills', 'cc-headless', 'cc-workflows', 'context-eng'],
+      refs: ['cc-subagents', 'cc-skills', 'cc-headless', 'cc-workflows', 'cc-memory', 'cc-hooks', 'context-eng'],
       steps: [
         {
           title: 'Subagentes',

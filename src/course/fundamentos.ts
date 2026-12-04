@@ -17,9 +17,9 @@ export const M1: Module = {
           title: 'Um autocompletar gigante',
           text: `Um **modelo de linguagem** faz uma coisa só: olha o texto até aqui e devolve uma **distribuição de probabilidade** para o próximo pedaço de texto (o *token*).
 
-Gerar uma resposta é repetir isso em laço: prever, escolher um token, anexar ao texto, prever de novo. É por isso que respostas aparecem "digitando".
+Na descrição da Microsoft: "The model processes all input tokens and produces a probability distribution over its vocabulary". Gerar uma resposta é repetir isso em laço: escolher um token, anexar ao texto, prever de novo, até um token de parada ou o limite de tamanho. É por isso que respostas aparecem "digitando".
 
-O laboratório ao lado é um modelo de brinquedo: ele só conta quais palavras vieram depois de quais num corpus pequeno. Um LLM de verdade troca a contagem por uma rede neural com bilhões de parâmetros, mas a interface é a mesma.`,
+O laboratório ao lado é um modelo de brinquedo: ele só conta quais palavras vieram depois de quais num corpus pequeno. Um LLM de verdade troca a contagem por uma rede neural com "billions of numerical parameters learned during training", mas a interface é a mesma: texto entra, probabilidades saem.`,
           goal: 'Gere uma frase até o ponto final, clicando nas barras ou em "mais provável".',
           check: (s) => !!s.finished,
           solve: { finished: true },
@@ -37,13 +37,13 @@ O laboratório ao lado é um modelo de brinquedo: ele só conta quais palavras v
           title: 'Contexto é tudo o que ele vê',
           text: `Nosso brinquedo olha só as **2 últimas palavras** (um trigrama). Repare no texto em cima das barras: quando ele não tem dados para essas duas, recua para uma só.
 
-Um LLM moderno olha o contexto inteiro, de milhares a mais de um milhão de tokens, usando **atenção** para decidir o que importa (módulo Por dentro do Transformer). Mas vale a regra: **o modelo não tem memória fora do contexto**. Se a informação não está no prompt nem foi aprendida no treino, ele não sabe.`,
+Um LLM moderno olha o contexto inteiro ("Modern models offer context windows from 4K to over 1M tokens"), usando **atenção** para decidir o que importa (módulo Por dentro do Transformer). Mas vale a regra: **o modelo não tem memória fora do contexto**. "Each API call is stateless. The model doesn't remember previous conversations unless you include them in the context window."`,
         },
         {
           title: 'Por que ele "sabe" coisas, e por que inventa',
-          text: `Para prever bem o próximo token em trilhões de textos, a rede precisa comprimir padrões de gramática, fatos, estilos e raciocínios nos seus **parâmetros**. Esse "conhecimento" é estatístico: o modelo produz o que é **plausível**, não o que foi checado.
+          text: `Prevendo o próximo token em quantidades enormes de texto, o modelo "learns language structure and world knowledge", guardados nos **parâmetros**. Esse conhecimento é estatístico: o modelo produz o que é **plausível**, não o que foi checado. Na tabela de limitações da Microsoft, o modelo produz "plausible-sounding text rather than retrieving verified facts".
 
-Daí vem a **alucinação**: uma continuação fluente e errada. E a data de corte: o que aconteceu depois do treino não está nos parâmetros. As duas soluções que vamos estudar são colocar a informação no contexto (RAG, ferramentas) e verificar a saída (evals).`,
+Daí vem a **alucinação** ("LLMs can generate confident but factually incorrect responses."). E a data de corte: "The model's training data has a cutoff date." As duas soluções que vamos estudar são colocar a informação no contexto (RAG, ferramentas) e verificar a saída (evals).`,
         },
       ],
     },
@@ -52,19 +52,19 @@ Daí vem a **alucinação**: uma continuação fluente e errada. E a data de cor
       title: 'Tokens e tokenização',
       summary: 'O modelo não lê letras nem palavras: lê tokens. Isso explica o preço, o limite de contexto e alguns erros curiosos.',
       lab: { kind: 'tokenizer' },
-      refs: ['ms-fund', 'hf-course', 'karpathy-gpt'],
+      refs: ['ms-fund', 'hf-bpe', 'minbpe', 'claude-models'],
       steps: [
         {
           title: 'Pedaços de texto viram números',
-          text: `Antes de entrar no modelo, o texto passa por um **tokenizador**, que o quebra em pedaços de um vocabulário fixo (tipicamente de 50 mil a 200 mil tokens) e troca cada pedaço por um **id**.
+          text: `Antes de entrar no modelo, o texto passa por um **tokenizador**, que o quebra em "sub-word units from a fixed vocabulary" e troca cada pedaço por um **id**.
 
-Palavras comuns viram um token só. Palavras raras, nomes e números viram vários. Em inglês, uma regra prática é **1 token ≈ ¾ de palavra**; em português costuma ser um pouco mais.
+Palavras comuns viram um token só; outras se partem em vários. A regra prática da Microsoft: "A rough rule of thumb: 1 token ≈ ¾ of a word in English." A proporção muda com o tokenizador: a documentação do Claude diz que, no tokenizador atual, "1M tokens is roughly 555k words", e que modelos anteriores cabiam cerca de 750 mil palavras em 1M de tokens.
 
 Ligue "mostrar ids" no laboratório: é só isso que a rede recebe.`,
         },
         {
           title: 'Como o vocabulário é aprendido: BPE',
-          text: `O algoritmo mais usado é o **Byte Pair Encoding**. Começa com caracteres (ou bytes) e, a cada rodada, junta o **par vizinho mais frequente** do corpus num token novo. Depois de dezenas de milhares de *merges*, sílabas e palavras inteiras viram tokens.
+          text: `Um algoritmo muito usado é o **Byte-Pair Encoding** (BPE). Começa com um vocabulário de caracteres e, a cada rodada, procura "the most frequent pair of existing tokens" e o junta num token novo (um *merge*), repetindo "until the desired vocabulary size is reached". Os primeiros merges criam pedaços de duas letras; depois, sílabas e palavras inteiras.
 
 Nosso tokenizador foi treinado com um parágrafo em português. Arraste o controle de merges e veja os pedaços crescerem.`,
           goal: 'Coloque os merges em 0: cada caractere vira um token.',
@@ -74,9 +74,9 @@ Nosso tokenizador foi treinado com um parágrafo em português. Arraste o contro
         {
           title: 'Por que isso importa no dia a dia',
           text: `1. **Preço e limite** são em tokens, não em palavras ou caracteres.
-2. **Letras são invisíveis**: o modelo vê "morango" como um ou dois ids, então contar letras ou inverter palavras é difícil para ele.
-3. **Números** são quebrados de jeitos estranhos, o que atrapalha a aritmética. Para contas, use uma ferramenta (módulo Ferramentas).
-4. **Idiomas e código**: o que o tokenizador viu menos no treino gasta mais tokens. Aqui o efeito aparece ao contrário (treinamos em português, então inglês sai caro), mas nos modelos comerciais o inglês costuma ser o mais barato.`,
+2. **Letras são invisíveis**: o modelo vê "morango" como um ou dois ids. Na aula de Andrej Karpathy sobre tokenizadores: "Why can't LLM spell words? **Tokenization**."
+3. **Números** são quebrados de jeitos inconsistentes ("the number 127 is a single token of three characters, but the number 677 because two tokens"), o que atrapalha a aritmética. Para contas, use uma ferramenta (módulo Ferramentas).
+4. **Idiomas**: "Why is LLM worse at non-English languages (e.g. Japanese)? **Tokenization**." O que o tokenizador viu menos no treino se parte em mais pedaços. No nosso laboratório o efeito aparece ao contrário, porque treinamos o tokenizador em português.`,
           goal: 'Ache um texto que gaste 2 ou mais tokens por palavra (dica: experimente os exemplos).',
           check: (s) => s.perWord >= 2,
           solve: { perWord: 2.5 },
@@ -88,17 +88,17 @@ Nosso tokenizador foi treinado com um parágrafo em português. Arraste o contro
       title: 'Amostragem: temperatura, top-k e top-p',
       summary: 'Como a distribuição de probabilidades vira uma escolha, e quais botões controlam criatividade e previsibilidade.',
       lab: { kind: 'sampling' },
-      refs: ['pg', 'ms-fund', 'fanout'],
+      refs: ['pg-settings', 'ms-fund', 'illustrated', 'p-nucleus', 'claude-opus-migr', 'claude-sonnet-migr'],
       steps: [
         {
           title: 'Logits e softmax',
-          text: `A última camada do modelo produz um número por token do vocabulário: o **logit**. A função **softmax** transforma esses números em probabilidades que somam 1, exagerando as diferenças (exponencial).
+          text: `A última camada do modelo projeta o vetor final num "logits vector", com um número (um *score*) por token do vocabulário. A **softmax** transforma esses números em probabilidades que somam 1 (Jay Alammar, The Illustrated Transformer).
 
 O laboratório mostra os 10 candidatos mais prováveis para "O céu está ___". "azul" lidera, mas "crocante" também tem uma probabilidade, minúscula.`,
         },
         {
           title: 'Temperatura',
-          text: `A **temperatura** divide os logits antes do softmax:
+          text: `A **temperatura** controla o quanto o sorteio arrisca: "the lower the temperature, the more deterministic the results in the sense that the highest probable next token is always picked" (Prompt Engineering Guide). No laboratório ela divide os logits antes da softmax, que é a definição usual:
 
 1. **T < 1** deixa a distribuição mais pontuda: o favorito domina.
 2. **T > 1** achata: candidatos improváveis ganham chance.
@@ -111,10 +111,10 @@ Observe a **entropia**: quanto maior, mais "em dúvida" está a escolha.`,
         },
         {
           title: 'Cortando a cauda: top-k e top-p',
-          text: `Mesmo com temperatura moderada, sortear de 100 mil tokens deixa passar lixo de vez em quando. Dois cortes resolvem:
+          text: `Sortear do vocabulário inteiro deixa passar, de vez em quando, um token da cauda improvável. Dois cortes limitam isso:
 
 1. **top-k**: só os *k* mais prováveis concorrem.
-2. **top-p** (*nucleus*): só o menor grupo cuja probabilidade somada chega a *p*. Adapta-se sozinho: se o modelo está confiante, sobram poucos candidatos.
+2. **top-p** (*nucleus sampling*): "only the tokens comprising the top_p probability mass are considered". O paper que propôs a técnica fala em amostrar do "dynamic nucleus of the probability distribution": se o modelo está confiante, sobram poucos candidatos.
 
 Depois do corte, as probabilidades são renormalizadas.`,
           goal: 'Com temperatura acima de 0, deixe exatamente 3 candidatos usando top-k.',
@@ -123,9 +123,12 @@ Depois do corte, as probabilidades são renormalizadas.`,
         },
         {
           title: 'O que usar na prática',
-          text: `Para **extração, classificação, código e agentes**, use temperatura baixa (0 a 0,3): você quer consistência. Para **brainstorm e texto criativo**, mais alta. Ajuste **um parâmetro por vez**, temperatura *ou* top-p, não os dois juntos.
+          text: `Onde esses parâmetros existem, a Microsoft recomenda: "For agent applications, lower temperatures (0–0.3) are typically preferred for reliable, consistent behavior. Higher temperatures (0.7–1.0) suit creative tasks." E o Prompt Engineering Guide: "The general recommendation is to alter temperature or Top P but not both."
 
-Atenção: alguns modelos, principalmente com raciocínio estendido ligado, fixam ou limitam esses parâmetros. E temperatura 0 reduz, mas nem sempre elimina, a variação entre chamadas.`,
+Dois avisos com fonte:
+
+1. **Nem todo modelo aceita**. Nos guias de migração dos modelos Claude 5.5: "Omit \`temperature\`, \`top_p\`, and \`top_k\`. Use prompting to guide the model's behavior." No Sonnet 5.5, "Sampling parameters return an error." Ali o controle passa a ser o prompt.
+2. **Temperatura 0 não garante a mesma saída**: "Even at temperature 0, LLMs are not fully deterministic."`,
         },
       ],
     },
@@ -134,19 +137,19 @@ Atenção: alguns modelos, principalmente com raciocínio estendido ligado, fixa
       title: 'Janela de contexto e custo',
       summary: 'Tudo o que o modelo vê numa chamada cabe numa janela finita, e cada token custa. Planeje o orçamento.',
       lab: { kind: 'context' },
-      refs: ['ms-fund', 'context-eng', 'academy'],
+      refs: ['ms-fund', 'claude-pricing', 'p-lostmid', 'context-eng'],
       steps: [
         {
           title: 'O que entra numa chamada',
-          text: `A API é **sem estado**: a cada chamada você manda tudo de novo. A janela de contexto precisa acomodar:
+          text: `A API é **sem estado** ("This stateless request-response pattern is the foundation that agents build upon."): a cada chamada você manda tudo de novo. A janela de contexto precisa acomodar:
 
 1. **system prompt** com as instruções;
-2. **definições de ferramentas** (sim, elas ocupam tokens);
+2. **definições de ferramentas** (sim, elas ocupam tokens: a tabela de preços do Claude lista os "Tool use system prompt tokens" de cada modelo);
 3. **histórico** da conversa;
 4. **documentos** recuperados (RAG) ou anexados;
 5. **espaço para a resposta** (o \`max_tokens\`).
 
-Janelas atuais vão de dezenas de milhares a mais de um milhão de tokens.`,
+"Everything must fit: your prompt, the conversation history, any injected context, and the tokens the model is generating as its response."`,
         },
         {
           title: 'Fazer caber',
@@ -158,15 +161,15 @@ Janelas atuais vão de dezenas de milhares a mais de um milhão de tokens.`,
         },
         {
           title: 'Custo',
-          text: `O preço é por milhão de tokens, separado em **entrada** e **saída**, e a saída costuma custar várias vezes mais. Como tudo é reenviado a cada turno, um chat longo fica mais caro a cada mensagem.
+          text: `O preço é por milhão de tokens, separado em **entrada** e **saída**. Na tabela do Claude a saída custa mais que a entrada; no Sonnet 5, por exemplo, "$2/$10 per million input/output token". Como tudo é reenviado a cada turno, um chat longo fica mais caro a cada mensagem.
 
-Duas alavancas que veremos depois: **cache de prompt** (o prefixo repetido sai bem mais barato) e **escolher o modelo certo** para cada etapa.`,
+Duas alavancas que veremos depois: **cache de prompt** (na mesma tabela, a leitura do cache custa "0.1x" do preço base de entrada) e **escolher o modelo certo** para cada etapa.`,
         },
         {
           title: 'Caber não é o mesmo que funcionar bem',
-          text: `Quanto mais cheio o contexto, mais difícil para o modelo achar o detalhe que importa: informações no meio de contextos longos tendem a ser usadas pior, e a qualidade cai devagar (*context rot*).
+          text: `Quanto mais cheio o contexto, mais difícil achar o detalhe que importa. O paper *Lost in the Middle* mediu: "performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts". A Anthropic chama o efeito geral de *context rot*: "as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases."
 
-Trate o contexto como um recurso escasso: **o menor conjunto de tokens de alto sinal** que resolve a tarefa. Esse é o tema da engenharia de contexto, no módulo de agentes.`,
+Trate o contexto como um recurso escasso: "the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome". Esse é o tema da engenharia de contexto, no módulo de agentes.`,
         },
       ],
     },
@@ -179,10 +182,12 @@ Trate o contexto como um recurso escasso: **o menor conjunto de tokens de alto s
       steps: [
         {
           title: 'Quatro fases',
-          text: `1. **Pré-treino**: prever o próximo token em trilhões de tokens. Sai um *modelo base*, que só continua texto.
-2. **SFT** (ajuste supervisionado): exemplos de instrução e resposta no formato de chat. Ele aprende a responder.
-3. **Preferência** (RLHF, DPO): pares "A é melhor que B" ensinam o que é uma resposta útil, honesta e segura.
-4. **RL com recompensas verificáveis**: problemas com resposta checável (testes, matemática) ensinam a raciocinar antes de responder.
+          text: `A divisão segue a página da Microsoft:
+
+1. **Pré-treino**: prever o próximo token em grandes volumes de texto. Sai um *modelo base*: "A base model is essentially a text-completion engine."
+2. **SFT** (ajuste supervisionado): conversas de exemplo escritas por pessoas. "SFT teaches the model the role of a helpful assistant."
+3. **Preferência** (RLHF; o DPO é uma alternativa, módulo Treinar, adaptar e acelerar): "human raters compare pairs of model responses and indicate which is better". Funciona onde não há uma resposta única certa.
+4. **RL para raciocínio**: o modelo aprende a gerar uma cadeia de raciocínio antes de responder. "This approach usually works in verifiable domains, such as mathematics, logic, and coding."
 
 Percorra as fases no laboratório e compare as respostas.`,
           goal: 'Veja a resposta das 4 fases.',
@@ -191,9 +196,9 @@ Percorra as fases no laboratório e compare as respostas.`,
         },
         {
           title: 'Template de chat',
-          text: `Para o modelo, uma conversa é só texto com marcadores especiais: algo como \`<|system|>...<|user|>...<|assistant|>\`. O SFT ensina esse formato. Quando você chama uma API com \`messages\`, ela monta o template por você.
+          text: `Para o modelo, uma conversa é só texto: as mensagens "are converted into a format that may look like \`<system>...</system><user>...</user><assistant>\`", que depois é tokenizado. Quando você chama uma API com \`messages\`, ela monta esse texto por você; o formato exato muda de modelo para modelo.
 
-Por isso o **system prompt** pesa: ele vem primeiro e foi treinado para definir o comportamento.`,
+O papel do **system prompt**, na mesma página: "Sets the model's behavior, persona, and constraints".`,
         },
         {
           title: 'Verificação',
@@ -230,17 +235,17 @@ export const M2: Module = {
       title: 'Embeddings: significado como geometria',
       summary: 'Cada token vira um vetor. Direções no espaço carregam significado, e é isso que permite busca semântica.',
       lab: { kind: 'embeddings' },
-      refs: ['fanout', 'illustrated', '3b1b'],
+      refs: ['illustrated', '3b1b-gpt', 'fanout'],
       steps: [
         {
           title: 'De id para vetor',
-          text: `A primeira camada de um transformer é uma tabela: para cada id de token, um vetor de milhares de números (o **embedding**). Esses números começam aleatórios e o treino os ajusta até que tokens usados em contextos parecidos fiquem **próximos**.
+          text: `A primeira camada de um transformer é uma tabela: para cada id de token, um vetor de números, o **embedding** (no Transformer original, "Each word is embedded into a vector of size 512"). Os valores são aprendidos no treino, e o resultado, nas palavras do 3Blue1Brown: "words with similar meanings tend to land on vectors close to each other in that space".
 
-No laboratório, os vetores têm só 6 dimensões e com nome (realeza, masculino, animal…). Em modelos reais são milhares, sem nome nenhum.`,
+No laboratório, os vetores têm só 6 dimensões e com nome (realeza, masculino, animal…), desenhadas por nós para ficarem legíveis. Em modelos reais as dimensões são centenas ou milhares, sem nome nenhum.`,
         },
         {
           title: 'Similaridade de cosseno',
-          text: `Para comparar dois vetores, olhamos o **ângulo** entre eles: o cosseno é 1 se apontam na mesma direção e 0 se não têm nada a ver.
+          text: `Para comparar dois vetores, olhamos o **ângulo** entre eles: o cosseno é 1 se apontam na mesma direção, 0 se são perpendiculares e −1 se opostos. Na prática, quanto mais perto de 1, mais parecido o sentido.
 
 Clique em duas palavras no gráfico.`,
           goal: 'Encontre duas palavras diferentes com similaridade de 0,95 ou mais.',
@@ -249,7 +254,7 @@ Clique em duas palavras no gráfico.`,
         },
         {
           title: 'Aritmética de significado',
-          text: `Se "rei − homem" captura a ideia de realeza sem o masculino, somar "mulher" deveria cair perto de "rainha". Em embeddings reais isso funciona de forma aproximada; no nosso, funciona bem porque os eixos foram desenhados para isso.
+          text: `O exemplo clássico, como o 3Blue1Brown descreve: a diferença entre "mulher" e "homem" é um vetor, e "This difference is quite similar to the difference between king and queen". Então rei − homem + mulher cai perto de rainha. Em embeddings reais isso funciona de forma aproximada; no nosso, funciona bem porque os eixos foram desenhados para isso.
 
 Altere a fórmula.`,
           goal: 'Monte uma analogia cujo resultado seja "rainha".',
@@ -267,37 +272,37 @@ Altere a fórmula.`,
       title: 'Atenção',
       summary: 'O mecanismo que deixa cada token buscar informação nos outros. O coração do transformer.',
       lab: { kind: 'attention' },
-      refs: ['p-attention', 'illustrated', 'fanout', '3b1b'],
+      refs: ['p-attention', 'illustrated', 'p-bert', 'p-flash', '3b1b'],
       steps: [
         {
           title: 'Perguntar, comparar, misturar',
           text: `Cada token produz três vetores: **query** (o que procuro), **key** (o que ofereço) e **value** (o que entrego). A query de um token é comparada com a key de todos os outros (produto escalar); o softmax transforma as comparações em pesos; a saída é a média dos values ponderada por esses pesos.
 
-Atenção(Q, K, V) = softmax(Q·Kᵀ / √d) · V
+Atenção(Q, K, V) = softmax(Q·Kᵀ / √d) · V  (a fórmula do paper *Attention Is All You Need*)
 
-Assim "ele" pode puxar informação de "gato", que está cinco palavras antes.`,
+O exemplo do Illustrated Transformer: em "The animal didn't cross the street because it was too tired", a atenção é o que liga "it" a "animal". No laboratório, "ele" puxa informação de "gato", cinco palavras antes.`,
           goal: 'Na cabeça de correferência, selecione "ele" e veja para quem ele olha.',
           check: (s) => s.head === 'coref' && s.selectedToken === 'ele' && s.topTarget === 'gato',
           solve: { head: 'coref', selectedToken: 'ele', topTarget: 'gato' },
         },
         {
           title: 'Máscara causal',
-          text: `Um modelo que gera texto não pode olhar o futuro: na hora de prever o token 5, os tokens 6 em diante ainda não existem. A **máscara causal** zera esses pesos (células vermelhas).
+          text: `Um modelo que gera texto não pode olhar o futuro: na hora de prever o token 5, os tokens 6 em diante ainda não existem. A **máscara causal** zera esses pesos (células vermelhas): no Illustrated Transformer, isso é feito "by masking future positions" antes da softmax.
 
-Desligue a máscara: os primeiros tokens passam a enxergar o fim da frase (as células vermelhas ganham peso). Modelos só-encoder (como BERT, usados para embeddings e classificação) funcionam assim, sem máscara.`,
+Desligue a máscara: os primeiros tokens passam a enxergar o fim da frase. É o que faz o BERT, que condiciona "on both left and right context in all layers" e é usado em tarefas de entendimento, como classificação.`,
         },
         {
           title: 'Várias cabeças',
-          text: `Uma camada tem dezenas de **cabeças** de atenção em paralelo, cada uma com suas próprias matrizes Q, K e V. Cada cabeça pode se especializar: uma olha o token anterior, outra resolve pronomes, outra liga verbos a sujeitos. As saídas são concatenadas.
+          text: `Uma camada tem várias **cabeças** de atenção em paralelo (8 no Transformer original), cada uma com suas próprias matrizes Q, K e V; as saídas são concatenadas. Os autores observaram que "Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences."
 
-As nossas três cabeças foram escritas à mão para ficarem legíveis; em modelos treinados os papéis emergem sozinhos e quase nunca são tão limpos.`,
+As nossas três cabeças foram escritas à mão para ficarem legíveis; em modelos treinados os papéis emergem do treino e quase nunca são tão limpos.`,
           goal: 'Olhe as três cabeças: selecione a de "verbo → sujeito/lugar".',
           check: (s) => s.head === 'syntax',
           solve: { head: 'syntax' },
         },
         {
           title: 'O custo da atenção',
-          text: `Cada token compara com todos os anteriores: o custo cresce com o **quadrado** do tamanho da sequência. É por isso que contextos longos custam caro e por que existem otimizações como FlashAttention, atenção esparsa e cache KV (módulo Treinar, adaptar e acelerar).`,
+          text: `Cada token compara com todos os anteriores: n tokens fazem da ordem de n² comparações. O paper do FlashAttention resume: "the time and memory complexity of self-attention are quadratic in sequence length". É por isso que contextos longos custam caro e por que existem otimizações como FlashAttention, atenção esparsa e cache KV (módulo Treinar, adaptar e acelerar).`,
         },
       ],
     },
@@ -310,22 +315,22 @@ As nossas três cabeças foram escritas à mão para ficarem legíveis; em model
       steps: [
         {
           title: 'O caminho de um token',
-          text: `Um LLM moderno é um transformer **só-decoder**: uma pilha de blocos iguais. Clique em cada bloco do laboratório para ver o que faz e a forma do tensor que passa por ele.`,
+          text: `Um LLM moderno é um transformer **só-decoder**: o LLM Course fala da evolução "from encoder-decoder Transformers to decoder-only architectures like GPT, which form the basis of modern LLMs". É uma pilha de blocos iguais. Clique em cada bloco do laboratório para ver o que faz e a forma do tensor que passa por ele.`,
           goal: 'Percorra todos os blocos, do token à amostragem.',
           check: (s) => s.maxStep >= s.last,
           solve: { maxStep: 9, last: 9 },
         },
         {
           title: 'O fluxo residual',
-          text: `Repare nas **somas residuais**: cada bloco lê o vetor, calcula algo e **soma** ao vetor original, em vez de substituí-lo. Dá para pensar num "fluxo" de informação que atravessa a pilha, com cada camada escrevendo e lendo nele. Isso facilita treinar redes com dezenas de camadas.
+          text: `Repare nas **somas residuais**: cada sub-bloco calcula algo e **soma** ao vetor que recebeu, em vez de substituí-lo. No paper: "We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization". Dá para pensar num fluxo de informação que atravessa a pilha, com cada camada lendo e escrevendo nele (uma imagem, não um termo do paper).
 
-A atenção move informação **entre** tokens; o MLP processa cada token **sozinho**, e é onde fica boa parte do conhecimento factual.`,
+A atenção move informação **entre** tokens; o MLP (a rede *feed-forward*) "is applied to each position separately and identically", ou seja, processa cada token **sozinho**.`,
         },
         {
           title: 'Onde moram os parâmetros',
-          text: `Troque o tamanho do modelo. Quase todos os parâmetros estão nas matrizes de atenção e do MLP de cada camada; o MLP sozinho costuma ser dois terços. A tabela de embeddings pesa mais em modelos pequenos, por causa do vocabulário grande.
+          text: `Troque o tamanho do modelo. Quase todos os parâmetros estão nas matrizes de atenção e do MLP de cada camada. Conta nossa com as dimensões do paper (camada interna do MLP = 4 × d, 2048 contra 512): o MLP tem 8d² parâmetros por camada e a atenção 4d², então o MLP fica com cerca de dois terços. A tabela de embeddings (vocabulário × d) pesa proporcionalmente mais nos modelos pequenos do laboratório.
 
-"70B" quer dizer 70 bilhões desses números. Em 16 bits, 140 GB só para guardar os pesos.`,
+"70B" quer dizer 70 bilhões desses números. Em 16 bits (2 bytes cada), 140 GB só para guardar os pesos.`,
           goal: 'Veja a configuração do modelo de 70B.',
           check: (s) => s.size === '70B',
           solve: { size: '70B' },
@@ -337,12 +342,14 @@ A atenção move informação **entre** tokens; o MLP processa cada token **sozi
       title: 'Inferência: prefill, decode e cache KV',
       summary: 'Por que o primeiro token demora, por que os seguintes saem num ritmo constante, e o que o cache KV economiza.',
       lab: { kind: 'inference' },
-      refs: ['ms-fund', 'fanout', 'llm-course'],
+      refs: ['ms-fund', 'p-paged', 'p-gqa', 'claude-pricing'],
       steps: [
         {
           title: 'Duas fases',
-          text: `1. **Prefill**: o prompt inteiro passa pela rede de uma vez, em paralelo. É limitado por **computação** e define o *tempo até o primeiro token* (TTFT).
-2. **Decode**: a partir daí, um token por passo, cada passo dependendo do anterior. É limitado por **memória** (ler os pesos inteiros a cada token) e define os *tokens por segundo*.
+          text: `A Microsoft descreve as duas fases assim: o prefill "processes all input tokens"; o decode "processes one token at a time using the cache".
+
+1. **Prefill**: o prompt inteiro passa pela rede de uma vez. Define o *tempo até o primeiro token* (TTFT).
+2. **Decode**: um token por passo, cada passo dependendo do anterior: "Each token requires a full forward pass through the model." Define os *tokens por segundo*.
 
 Aumente o prompt e veja o TTFT subir; aumente a saída e veja o tempo total crescer.`,
         },
@@ -350,15 +357,15 @@ Aumente o prompt e veja o TTFT subir; aumente a saída e veja o tempo total cres
           title: 'O cache KV',
           text: `As keys e values de tokens que já passaram não mudam. Então guardamos esses vetores (**cache KV**) e, a cada passo, calculamos só os do token novo.
 
-Sem cache, cada token novo recalcula todo o contexto: o trabalho explode. O preço do cache é **memória**: ele cresce com camadas × cabeças KV × tamanho do contexto × tamanho do lote. Truques como GQA (grupos de cabeças compartilhando K e V) existem para encolhê-lo.`,
+Sem cache, cada token novo recalcula todo o contexto. O preço do cache é **memória**; o paper do vLLM diz que ela "is huge and grows and shrinks dynamically". A conta do tamanho: camadas × cabeças de K e V × dimensão por cabeça × tamanho do contexto × tamanho do lote × 2 (K e V). O **GQA** encolhe o cache usando "an intermediate (more than one, less than number of query heads) number of key-value heads".`,
           goal: 'Compare: veja os números com o cache ligado e desligado.',
           check: (s) => s.seenOn && s.seenOff,
           solve: { seenOn: true, seenOff: true },
         },
         {
           title: 'O que isso muda no seu produto',
-          text: `1. Prompts longos atrasam o **primeiro token**; respostas longas atrasam o **fim**. Faça streaming para o usuário ver progresso.
-2. O **cache de prompt** das APIs reaproveita o prefill de um prefixo repetido (system prompt, documentos): mais barato e mais rápido.
+          text: `1. Prompts longos atrasam o **primeiro token**; respostas longas atrasam o **fim**: "longer responses take proportionally longer to generate". Faça streaming para o usuário ver progresso.
+2. O **cache de prompt** das APIs reaproveita o processamento de um prefixo repetido (system prompt, documentos); no Claude, a leitura do cache custa "0.1x" do preço de entrada.
 3. Peça respostas curtas quando puder: tokens de saída custam tempo e dinheiro.`,
         },
       ],

@@ -66,7 +66,7 @@ export function LoraLab({ onState }: LabProps) {
         <Seg value={String(gpu)} options={GPUS.map((g) => ({ v: String(g), l: `${g} GB` }))} onChange={(v) => setGpu(Number(v))} label="GPU" />
         <span className={fits ? 'ok-t mono' : 'bad-t mono'}>{fits ? '✓ cabe' : '✗ não cabe'}</span>
       </div>
-      <p className="lab-note muted">Estimativa sem ativações (que dependem de lote e sequência). Completo ≈ 16 bytes/parâmetro com Adam; LoRA guarda o modelo em bf16 e treina só A e B; QLoRA guarda o modelo em 4 bits.</p>
+      <p className="lab-note muted">Estimativa sem ativações (que dependem de lote e sequência). Completo: 18 bytes/parâmetro em precisão mista com AdamW (6 de pesos, 8 do otimizador, 4 de gradientes), a conta do guia de memória do Hugging Face; LoRA guarda o modelo em bf16 e treina só A e B; QLoRA guarda o modelo em 4 bits.</p>
     </Frame>
   );
 }
