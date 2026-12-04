@@ -24,4 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Os textos de tópico do roadmap.sh não têm URL própria; vêm do repositório do roadmap.
+      - name: Baixar os textos do roadmap.sh
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/kamranahmedse/developer-roadmap.git "$RUNNER_TEMP/roadmap"
+          git -C "$RUNNER_TEMP/roadmap" sparse-checkout set --no-cone '/roadmaps/ai-engineer/content/' '/roadmaps/claude-code/content/' '/src/data/roadmaps/ai-engineer/content/' '/src/data/roadmaps/claude-code/content/'
+          find "$RUNNER_TEMP/roadmap" -name 'ai-vs-agi*'
+          echo "ROADMAP_DIR=$RUNNER_TEMP/roadmap" >> "$GITHUB_ENV"
       - run: npm run check:quotes

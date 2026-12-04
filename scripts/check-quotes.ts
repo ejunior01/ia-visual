@@ -10,14 +10,14 @@
  *
  * Uso: npm run check:quotes [-- --soft]   (--soft: erro de rede só avisa, não falha)
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MODULES } from '../src/course/course';
 import { RES } from '../src/course/resources';
 
 /**
  * Citações dos textos de tópico do roadmap.sh. O site não serve esses textos por URL própria; eles vivem no repositório do roadmap.
- * Com ROADMAP_DIR apontando para um clone local, o script lê do disco em vez de baixar.
+ * Com ROADMAP_DIR apontando para um clone do repositório (o CI faz um clone parcial), o script lê do disco; sem ele, tenta o raw do GitHub.
  */
 const ROADMAP_RAW = 'https://raw.githubusercontent.com/kamranahmedse/developer-roadmap/master/';
 const ROADMAP_TOPICS: Record<string, string> = {
@@ -109,7 +109,12 @@ function fetchUrl(url: string): string {
 const cache = new Map<string, Promise<string>>();
 function load(url: string): Promise<string> {
   const dir = process.env.ROADMAP_DIR;
-  if (dir && url.startsWith(ROADMAP_RAW)) return Promise.resolve(normalize(readFileSync(join(dir, url.slice(ROADMAP_RAW.length)), 'utf8')));
+  if (dir && url.startsWith(ROADMAP_RAW)) {
+    const rel = url.slice(ROADMAP_RAW.length);
+    // o repositório já guardou os roadmaps em src/data/roadmaps; aceita os dois lugares
+    const file = [join(dir, rel), join(dir, 'src/data', rel)].find((f) => existsSync(f));
+    return file ? Promise.resolve(normalize(readFileSync(file, 'utf8'))) : Promise.reject(new Error(`${rel}: não está em ${dir}`));
+  }
   const target = fetchUrl(url);
   if (!cache.has(target)) {
     cache.set(target, (async () => {
