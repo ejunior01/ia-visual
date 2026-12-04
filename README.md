@@ -1,0 +1,73 @@
+# IA Visual
+
+Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com os roadmaps AI Engineer e Claude Code do roadmap.sh mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, calculadoras de LoRA e quantização, evals e mais.
+
+- 12 módulos, 53 aulas, 42 laboratórios e 86 desafios que o curso detecta sozinho
+- Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer) e [Claude Code](https://roadmap.sh/claude-code) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
+- Glossário com 90 termos, cada um ligado à aula onde aparece
+- Busca com `Ctrl+K`, progresso salvo no navegador, com exportar e importar
+- Sons opcionais e uma chuva de código no fundo que pode ser desligada (respeita `prefers-reduced-motion`)
+- Funciona offline em modo simulado. Aberto num visualizador do Claude, os laboratórios de prompt e de agente podem chamar o modelo de verdade.
+
+## Módulos
+
+| | Módulo | Aulas |
+|---|---|---|
+| M01 | Fundamentos de LLMs | O que faz um engenheiro de IA · O que é um LLM · Tokens e tokenização · Amostragem: temperatura, top-k e top-p · Janela de contexto e custo · Como um LLM é treinado |
+| M02 | Por dentro do Transformer | Embeddings: significado como geometria · Atenção · A arquitetura, bloco a bloco · Inferência: prefill, decode e cache KV |
+| M03 | Modelos na prática | Escolhendo um modelo · Modelos abertos: Hugging Face e Ollama · IA multimodal: imagem e áudio |
+| M04 | Engenharia de prompt | Anatomia de um bom prompt · Zero-shot e few-shot · Raciocínio: cadeia de pensamento e autoconsistência · Saídas estruturadas e encadeamento · Fluência em IA: os 4Ds |
+| M05 | Ferramentas | O ciclo de tool use · Desenhando boas ferramentas |
+| M06 | RAG: conhecimento sob demanda | O que é RAG · Chunking · Busca híbrida, reranking e avaliação · Bancos vetoriais e busca aproximada |
+| M07 | Agentes | O laço do agente · Workflows ou agentes? · Engenharia de contexto · Multiagentes e A2A · Humano no controle e middleware |
+| M08 | Model Context Protocol | Por que MCP e como é a arquitetura · Ferramentas, recursos e prompts · O protocolo sem estado e a entrada do usuário |
+| M09 | Agent Skills | Skills e a divulgação progressiva · Escrevendo um SKILL.md |
+| M10 | Harness e Claude Code | O que é um harness · Harness para tarefas longas · Claude Code no terminal: sessões, atalhos e comandos · Claude Code: CLAUDE.md e configurações · Permissões: allow, ask e deny · Hooks: regras sem exceção · Modelos, esforço, contexto e custo · Estendendo o Claude Code: MCP, plugins e estilos · Subagentes, skills e claude -p · Escalar com segurança: paralelismo e boas práticas |
+| M11 | Treinar, adaptar e acelerar | Fine-tuning com LoRA e QLoRA · Alinhamento: RLHF, DPO e GRPO · Quantização · Otimizações de inferência |
+| M12 | Em produção | Evals · Alucinação e limites · Segurança: injeção de prompt e a tríade letal · Ética, moderação e boas práticas de segurança · Custo, latência e observabilidade |
+
+## Rodando
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run build
+```
+
+Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógica dos laboratórios fica em `src/ai` (funções puras, testadas), as aulas em `src/course` e os componentes dos laboratórios em `src/labs`. Os testes verificam a lógica e também o currículo: cada desafio precisa ser falso no estado vazio, verdadeiro com a solução e alcançável no laboratório.
+
+## Publicação
+
+O workflow em `.github/workflows/pages.yml` roda os testes, faz o build e publica no GitHub Pages a cada push na `main`. No repositório, ative **Settings → Pages → Source: GitHub Actions**.
+
+## Fontes e créditos
+
+Os textos das aulas, os exemplos e os laboratórios são originais. O currículo foi estruturado a partir destas fontes, que valem a leitura completa:
+
+- [Anthropic Academy](https://academy.claude.com/courses)
+- [Model Context Protocol: introdução](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)
+- [Agent Skills](https://agentskills.io/home)
+- [Microsoft Agent Framework: LLM Fundamentals](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals)
+- [LLM Course (Maxime Labonne)](https://github.com/mlabonne/llm-course)
+- [Prompt Engineering Guide (em português)](https://www.promptingguide.ai/pt)
+- [fanout.sh: AI Engineering](https://fanout.sh/ai-engineering/overview)
+
+O módulo de harness e Claude Code segue o artigo [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), o artigo [Building agents with the Claude Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk) e a [documentação do Claude Code](https://code.claude.com/docs/en/overview) (memória, settings, permissões, hooks, subagentes, skills e modo headless). Trechos citados aparecem entre aspas, em inglês, como no original; exemplos adaptados para .NET estão marcados como nossos.
+
+O módulo Modelos na prática, as aulas de bancos vetoriais e de ética e os passos sobre usos de embeddings, RAG vs. fine-tuning, penalidades de repetição e tipos de avaliador vêm do [roadmap AI Engineer do roadmap.sh](https://roadmap.sh/ai-engineer) ([PDF](https://roadmap.sh/pdfs/roadmaps/ai-engineer.pdf)) e das fontes primárias dos seus tópicos: documentação do Claude (modelos e visão), Ollama, Hugging Face (Hub, InferenceClient, Transformers.js), pgvector, Faiss, os papers do HNSW, do Whisper e do DDPM, as páginas de boas práticas de segurança e de moderação da OpenAI, o artigo *The Rise of the AI Engineer* (Latent Space) e *Demystifying evals for AI agents* (Anthropic).
+
+As aulas novas do módulo Harness e Claude Code seguem o [roadmap Claude Code do roadmap.sh](https://roadmap.sh/claude-code) ([PDF](https://roadmap.sh/pdfs/roadmaps/claude-code.pdf)) e foram escritas a partir da documentação oficial: CLI, modo interativo, comandos, checkpoints, modos de permissão, configuração de modelo, custos, cache de prompt, *Extend Claude Code*, MCP, plugins, output styles, status line, worktrees, agent teams e segurança.
+
+Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista também a documentação, os guias e os papers citados em cada aula.
+
+O visual é inspirado na estética de terminais e chuva de código da ficção científica dos anos 1990. Não usa nomes, personagens, falas nem marcas de nenhuma obra.
