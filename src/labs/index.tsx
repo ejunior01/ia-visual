@@ -8,6 +8,7 @@ import type { LabProps } from './kit';
  */
 type LabModule = Record<string, ComponentType<LabProps>>;
 const loaders: Record<string, () => Promise<LabModule>> = {
+  arch: () => import('./arch') as unknown as Promise<LabModule>,
   agents: () => import('./agents') as unknown as Promise<LabModule>,
   dotnet: () => import('./dotnet') as unknown as Promise<LabModule>,
   claudecode: () => import('./claudecode') as unknown as Promise<LabModule>,
@@ -34,6 +35,8 @@ export const LABS: Record<LabKind, LabMeta> = {
   embeddings: { title: 'Embeddings', about: 'Palavras como vetores: similaridade de cosseno e analogias.', comp: lab('transformer', 'EmbeddingsLab') },
   attention: { title: 'Mapa de atenção', about: 'Quem olha para quem numa frase, por cabeça, com máscara causal.', comp: lab('transformer', 'AttentionLab') },
   transformer: { title: 'Arquitetura do transformer', about: 'Os blocos de um modelo só-decoder, com formas e parâmetros.', comp: lab('transformer', 'TransformerLab') },
+  position: { title: 'Posição: senoidal e RoPE', about: 'Como o modelo sabe a ordem: codificação senoidal somada e rotação das queries e keys.', comp: lab('arch', 'PositionLab') },
+  moe: { title: 'Mistura de especialistas', about: 'Roteador top-k, parâmetros totais e ativos, capacidade e tokens descartados.', comp: lab('arch', 'MoeLab') },
   inference: { title: 'Inferência e cache KV', about: 'Prefill, decode e por que o cache KV existe.', comp: lab('transformer', 'InferenceLab') },
   prompt: { title: 'Construtor de prompt', about: 'Ligue e desligue papel, contexto, exemplos, formato e restrições.', comp: lab('prompting', 'PromptLab') },
   fewshot: { title: 'Zero-shot vs. few-shot', about: 'Exemplos mudam formato e viés de rótulo.', comp: lab('prompting', 'FewShotLab') },

@@ -491,3 +491,25 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--bright)
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- aula aprofundada: notas, tabelas, seções recolhíveis ---------- */
+.lesson-grid.deep { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.lesson-grid.deep .step-card { position: static; }
+.lesson-grid.deep .lab-wrap { position: sticky; top: calc(var(--top) + 14px); max-height: calc(100vh - var(--top) - 28px); overflow-y: auto; }
+.lesson-grid.deep.solo { grid-template-columns: minmax(0, 860px); }
+.prose .callout { margin: 0 0 14px; padding: 10px 12px 2px; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: var(--r); background: rgba(92, 225, 230, 0.05); }
+.prose .callout.erro { border-left-color: var(--red); background: rgba(255, 61, 90, 0.05); }
+.prose .callout.conta { border-left-color: var(--amber); background: rgba(255, 209, 102, 0.05); }
+.prose .callout.nota { border-left-color: var(--green); background: rgba(61, 255, 122, 0.04); }
+.prose .callout-h { font: 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+.prose .callout.erro .callout-h { color: var(--red); }
+.prose .callout.conta .callout-h { color: var(--amber); }
+.prose .callout.nota .callout-h { color: var(--green); }
+.prose .callout-h span { text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+.prose .prose-tbl { margin: 0 0 14px; }
+.prose .prose-tbl .tbl { font-size: 14px; }
+.prose details.more { margin: 0 0 14px; border: 1px dashed var(--line-2); border-radius: var(--r); padding: 0 12px; background: var(--sunk); }
+.prose details.more > summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--bright); list-style-position: inside; }
+.prose details.more[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.prose .more-tag { font: 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--green); padding: 2px 6px; border-radius: 3px; margin-right: 6px; vertical-align: 2px; }
+.fig-loading { padding: 18px; font: 12px var(--mono); color: var(--dim); }

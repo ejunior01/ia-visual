@@ -19,6 +19,9 @@ for (const lesson of LESSONS) {
         return c.textContent ?? '';
       });
       expect(text, `${lesson.id}/${s}: markdown cru`).not.toMatch(/(^|[^/])\*\*(?!\/)|\\`|\$\{/);
+      // marcações do formato rico (notas, seções recolhíveis, tabelas, blocos) só no texto do passo: laboratórios podem mostrar markdown de propósito
+      const card = (await page.locator('.step-card .body').textContent()) ?? '';
+      expect(card, `${lesson.id}/${s}: marcação crua`).not.toMatch(/\[!(fonte|erro|nota|conta)\]|\+\+\+|\|---|```/);
       if (info.project.name === 'celular') {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${lesson.id}/${s}: rolagem horizontal`).toBeLessThanOrEqual(1);

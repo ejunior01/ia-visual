@@ -249,3 +249,18 @@ select.field { width: auto; }
 .meai-line.hit { border-color: var(--green); color: var(--green); }
 .meai-line.warn { border-color: var(--red); }
 .meai-line.ok { border-color: var(--green); color: var(--green); }
+
+/* posição e mistura de especialistas */
+.pe-canvas { width: 100%; max-width: 480px; height: auto; image-rendering: pixelated; border: 1px solid var(--line); border-radius: var(--r); }
+.rope-grid { display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.rope-svg { max-width: 200px; }
+.moe-tbl td, .moe-tbl th { padding: 3px 5px; text-align: center; }
+.moe-tbl td:first-child { text-align: left; color: var(--bright); }
+.moe-tbl tr.dropped td { background: rgba(255, 61, 90, 0.12); }
+.moe-tbl tr.dropped td:first-child { color: var(--red); text-decoration: line-through; }
+.moe-dot { display: inline-block; min-width: 26px; padding: 1px 3px; border-radius: 3px; color: var(--void); font-size: 10px; }
+.moe-load { display: flex; gap: 4px; height: 70px; align-items: flex-end; }
+.moe-col { position: relative; flex: 1; height: 100%; border: 1px solid var(--line-2); border-radius: 3px; display: flex; align-items: flex-end; overflow: hidden; }
+.moe-fill { width: 100%; transition: height 0.4s; opacity: 0.8; }
+.moe-cap { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--ink-2); }
+@media (max-width: 640px) { .rope-grid { grid-template-columns: 1fr; } }

@@ -2,9 +2,10 @@
 
 Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com quatro roadmaps do roadmap.sh (AI Engineer, Claude Code, Prompt Engineering e AI Agents) mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, um pipeline de `IChatClient` em C#, calculadoras de LoRA e quantização, evals e mais.
 
-- 14 módulos, 58 aulas, 43 laboratórios e 93 desafios que o curso detecta sozinho
+- 14 módulos, 60 aulas, 45 laboratórios e 99 desafios que o curso detecta sozinho
+- Aulas no formato aprofundado (por enquanto o M02): figuras interativas no meio do texto, notas "na fonte", "conta nossa" e "erro comum", tabelas e seções recolhíveis "mais fundo"
 - Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer), [Claude Code](https://roadmap.sh/claude-code), [Prompt Engineering](https://roadmap.sh/prompt-engineering) e [AI Agents](https://roadmap.sh/ai-agents) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
-- Glossário com 94 termos, cada um ligado à aula onde aparece
+- Glossário com 101 termos, cada um ligado à aula onde aparece
 - Busca com `Ctrl+K`, progresso salvo no navegador, com exportar e importar
 - Sons opcionais e uma chuva de código no fundo que pode ser desligada (respeita `prefers-reduced-motion`)
 - Funciona offline em modo simulado. Aberto num visualizador do Claude, quatro laboratórios chamam o modelo de verdade: prompt, agente, busca híbrida (o Claude responde só com os trechos recuperados) e evals (o Claude como juiz, com os vereditos lidos por código).
@@ -14,7 +15,7 @@ Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RA
 | | Módulo | Aulas |
 |---|---|---|
 | M01 | Fundamentos de LLMs | O que faz um engenheiro de IA · O que é um LLM · Tokens e tokenização · Amostragem: temperatura, top-k e top-p · Janela de contexto e custo · Como um LLM é treinado |
-| M02 | Por dentro do Transformer | Embeddings: significado como geometria · Atenção · A arquitetura, bloco a bloco · Inferência: prefill, decode e cache KV |
+| M02 | Por dentro do Transformer | Embeddings: significado como geometria · Posição: como o modelo sabe a ordem · Atenção, passo a passo · O bloco do transformer, peça por peça · Mistura de especialistas (MoE) · Inferência: prefill, decode e cache KV |
 | M03 | Modelos na prática | Escolhendo um modelo · Modelos abertos: Hugging Face e Ollama · IA multimodal: imagem e áudio |
 | M04 | Engenharia de prompt | Anatomia de um bom prompt · Zero-shot e few-shot · Raciocínio: cadeia de pensamento e autoconsistência · Saídas estruturadas e encadeamento · Fluência em IA: os 4Ds |
 | M05 | Ferramentas | O ciclo de tool use · Desenhando boas ferramentas |
@@ -50,9 +51,9 @@ npm run build
 npm run e2e
 ```
 
-Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógica dos laboratórios fica em `src/ai` (funções puras, testadas), as aulas em `src/course` e os componentes dos laboratórios em `src/labs`. Os testes verificam a lógica e também o currículo: cada desafio precisa ser falso no estado vazio, verdadeiro com a solução e alcançável no laboratório. Os laboratórios carregam sob demanda (`React.lazy`), um arquivo por grupo.
+Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógica dos laboratórios fica em `src/ai` (funções puras, testadas), as aulas em `src/course` e os componentes dos laboratórios em `src/labs`. Os testes verificam a lógica e também o currículo: cada desafio precisa ser falso no estado vazio, verdadeiro com a solução e alcançável no laboratório. Os laboratórios carregam sob demanda (`React.lazy`), um arquivo por grupo; as figuras interativas que aparecem no texto das aulas (`src/figures`, bloco ```` ```fig ```` no markdown) também. O formato do texto está documentado em `src/components/Rich.tsx`. Um teste de profundidade exige, nos módulos já aprofundados, pelo menos 1000 palavras por aula, uma figura ou desafio e notas de fonte ou conta.
 
-Os testes ponta a ponta (`e2e/`, Playwright, contra o build de produção) abrem cada passo de cada aula no desktop e num celular emulado: sem erro no console, sem markdown cru e sem rolagem horizontal. Também resolvem desafios pela interface: todos os quizzes e os laboratórios de terminal, cache, extensões, busca vetorial, tokens de imagem e quantização. Rode `npm run build` antes; `npm run e2e` sobe o preview sozinho.
+Os testes ponta a ponta (`e2e/`, Playwright, contra o build de produção) abrem cada passo de cada aula no desktop e num celular emulado: sem erro no console, sem markdown cru e sem rolagem horizontal. Também resolvem desafios pela interface: todos os quizzes e os laboratórios de terminal, cache, extensões, busca vetorial, tokens de imagem, quantização, posição (senoidal e RoPE) e mistura de especialistas, além de figuras do M02. Rode `npm run build` antes; `npm run e2e` sobe o preview sozinho.
 
 ## Publicação
 
@@ -76,7 +77,9 @@ O módulo Modelos na prática, as aulas de bancos vetoriais e de ética e os pas
 
 As aulas novas do módulo Harness e Claude Code seguem o [roadmap Claude Code do roadmap.sh](https://roadmap.sh/claude-code) ([PDF](https://roadmap.sh/pdfs/roadmaps/claude-code.pdf)) e foram escritas a partir da documentação oficial: CLI, modo interativo, comandos, checkpoints, modos de permissão, configuração de modelo, custos, cache de prompt, *Extend Claude Code*, MCP, plugins, output styles, status line, worktrees, agent teams e segurança.
 
-Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista as 148 fontes: documentação, guias, artigos e papers.
+O M02 foi reescrito em dezembro de 2026 a partir dos papers originais: *Attention Is All You Need*, RoFormer (RoPE), o estudo sobre Pre-LN, RMSNorm, GELU, *GLU Variants*, LLaMA, Mistral 7B, Mixtral, o MoE de 2017, Switch Transformers, MQA, GQA, FlashAttention, vLLM (PagedAttention) e o paper sobre modelos sem codificação de posição, além da aula do 3Blue1Brown e do Illustrated Transformer. As contas de parâmetros e de cache KV usam as tabelas de arquitetura desses papers e batem com os números publicados (Mistral 7B ≈ 7,2 B; Mixtral 47 B no total e 13 B ativos; OPT-13B ≈ 800 KB de cache por token).
+
+Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista as 159 fontes: documentação, guias, artigos e papers.
 
 ### Citações conferidas
 

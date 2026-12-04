@@ -106,3 +106,34 @@ describe('os desafios são possíveis nos laboratórios', () => {
     expect(ok.length).toBeGreaterThan(0);
   });
 });
+
+describe('formato rico', () => {
+  it('toda figura citada nas aulas existe', async () => {
+    const { FIGS } = await import('../figures');
+    const { MODULES } = await import('./course');
+    for (const m of MODULES) for (const l of m.lessons) for (const s of l.steps) {
+      for (const mm of s.text.matchAll(/```fig\n([^\n]+)/g)) expect(FIGS[mm[1].trim()], `${l.id}: ${mm[1]}`).toBeDefined();
+    }
+  });
+
+  it('pieces separa código, figuras e seções recolhíveis', async () => {
+    const { pieces } = await import('../components/Rich');
+    const p = pieces('a\n\n```fig\nlookup\n```\n\n+++ Título\ndentro\n+++\n\nfim');
+    expect(p.map((x) => x.t)).toEqual(['md', 'code', 'md', 'more', 'md']);
+  });
+});
+
+describe('profundidade dos módulos aprofundados', () => {
+  // módulos já reescritos no formato novo; os outros entram aqui conforme forem aprofundados
+  const DEEP = ['transformer'];
+  const words = (t: string) => t.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+  it('cada aula tem pelo menos 1000 palavras, uma figura e notas com fonte ou conta', async () => {
+    const { MODULES } = await import('./course');
+    for (const m of MODULES.filter((x) => DEEP.includes(x.id))) for (const l of m.lessons) {
+      const text = l.steps.map((s) => s.text).join('\n\n');
+      expect(words(text), `${l.id}: palavras`).toBeGreaterThanOrEqual(1000);
+      expect(l.steps.some((s) => s.text.includes('```fig')) || l.steps.some((s) => s.check), `${l.id}: figura ou desafio`).toBe(true);
+      expect(/\[!(conta|erro|nota|fonte)\]/.test(text), `${l.id}: notas`).toBe(true);
+    }
+  });
+});

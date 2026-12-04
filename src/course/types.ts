@@ -14,7 +14,8 @@ export type LabKind =
   | 'harness' | 'permissions' | 'hooks' | 'claudemd'
   | 'ann' | 'vision'
   | 'ccterm' | 'cache' | 'extensions'
-  | 'meai';
+  | 'meai'
+  | 'position' | 'moe';
 
 export interface LabRef {
   kind: LabKind;

@@ -164,6 +164,17 @@ export const RESOURCES: Resource[] = [
   { id: 'p-qlora', group: 'papers', kind: 'paper', title: 'QLoRA (2023)', url: 'https://arxiv.org/abs/2305.14314', about: 'LoRA sobre um modelo congelado em 4 bits.' },
   { id: 'p-r1', group: 'papers', kind: 'paper', title: 'DeepSeek-R1 (2025)', url: 'https://arxiv.org/abs/2501.12948', about: 'Raciocínio incentivado por RL puro.' },
   { id: 'p-kbit', group: 'papers', kind: 'paper', title: 'The case for 4-bit precision (2022)', url: 'https://arxiv.org/abs/2212.09720', about: 'Leis de escala de inferência com k bits: 4 bits é quase sempre o ponto ótimo.' },
+  { id: 'p-roformer', group: 'papers', kind: 'paper', title: 'RoFormer: Rotary Position Embedding (2021)', url: 'https://arxiv.org/abs/2104.09864', about: 'RoPE: posição como rotação das queries e keys; o produto escalar passa a depender da distância.' },
+  { id: 'p-nope', group: 'papers', kind: 'paper', title: 'Transformer LMs without Positional Encodings Still Learn Positional Information (2022)', url: 'https://arxiv.org/abs/2203.16634', about: 'Modelos causais sem codificação de posição explícita ainda aprendem a posição, pela máscara causal.' },
+  { id: 'p-preln', group: 'papers', kind: 'paper', title: 'On Layer Normalization in the Transformer Architecture (2020)', url: 'https://arxiv.org/abs/2002.04745', about: 'Post-LN contra Pre-LN: por que a posição da normalização muda a estabilidade do treino.' },
+  { id: 'p-rmsnorm', group: 'papers', kind: 'paper', title: 'Root Mean Square Layer Normalization (2019)', url: 'https://arxiv.org/abs/1910.07467', about: 'RMSNorm: normaliza só pela escala, sem recentrar.' },
+  { id: 'p-gelu', group: 'papers', kind: 'paper', title: 'Gaussian Error Linear Units (2016)', url: 'https://arxiv.org/abs/1606.08415', about: 'A ativação GELU, x·Φ(x).' },
+  { id: 'p-glu', group: 'papers', kind: 'paper', title: 'GLU Variants Improve Transformer (2020)', url: 'https://arxiv.org/abs/2002.05202', about: 'SwiGLU e outras FFNs com portão: três matrizes em vez de duas.' },
+  { id: 'p-llama', group: 'papers', kind: 'paper', title: 'LLaMA (2023)', url: 'https://arxiv.org/abs/2302.13971', about: 'Pré-normalização com RMSNorm, SwiGLU e RoPE: as mudanças sobre o transformer original.' },
+  { id: 'p-mistral', group: 'papers', kind: 'paper', title: 'Mistral 7B (2023)', url: 'https://arxiv.org/abs/2310.06825', about: 'GQA, atenção com janela deslizante e cache em buffer rotativo.' },
+  { id: 'p-mqa', group: 'papers', kind: 'paper', title: 'Fast Transformer Decoding: One Write-Head is All You Need (2019)', url: 'https://arxiv.org/abs/1911.02150', about: 'Multi-query attention: todas as cabeças dividem as mesmas keys e values.' },
+  { id: 'p-moe', group: 'papers', kind: 'paper', title: 'Outrageously Large Neural Networks: Sparsely-Gated MoE (2017)', url: 'https://arxiv.org/abs/1701.06538', about: 'A camada de mistura esparsa de especialistas com rede de gating treinável.' },
+  { id: 'p-switch', group: 'papers', kind: 'paper', title: 'Switch Transformers (2021)', url: 'https://arxiv.org/abs/2101.03961', about: 'Roteamento para um só especialista, capacidade e perda de balanceamento.' },
   { id: 'p-mixtral', group: 'papers', kind: 'paper', title: 'Mixtral of Experts (2024)', url: 'https://arxiv.org/abs/2401.04088', about: 'Mistura esparsa de especialistas: 47B no total, 13B ativos.' },
 ];
 

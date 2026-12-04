@@ -1,5 +1,6 @@
 import type { LabRef, Lesson, Module, ModuleDef, Step } from './types';
-import { M1, M2 } from './fundamentos';
+import { M1 } from './fundamentos';
+import { M2 } from './transformer';
 import { M3, M4 } from './prompts';
 import { M5, M6 } from './agentes';
 import { M7, M8 } from './protocolos';

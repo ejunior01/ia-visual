@@ -45,6 +45,7 @@ const NOT_QUOTES = new Set<string>([
   '400 Bad Request',
   'verbo → sujeito/lugar',
   'diga a confirmar',
+  'mover as duas +10',
 ]);
 
 // Português: palavras que não existem em inglês, ou acentos

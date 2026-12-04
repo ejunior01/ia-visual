@@ -60,6 +60,8 @@ export function LessonView({ id, step }: { id: string; step: number }) {
   }
 
   const last = n === lesson.steps.length - 1;
+  // passos longos ou com figuras: texto mais largo e o laboratório fixo ao lado
+  const deep = s.text.includes('```fig') || s.text.split(/\s+/).length > 200;
   const Lab = lab ? LABS[lab.kind].comp : null;
   const seenMax = progress.seen[lesson.id] ?? 0;
 
@@ -90,7 +92,7 @@ export function LessonView({ id, step }: { id: string; step: number }) {
         })}
       </nav>
 
-      <div className={`lesson-grid${Lab ? '' : ' solo'}`}>
+      <div className={`lesson-grid${Lab ? '' : ' solo'}${deep ? ' deep' : ''}`}>
         <div className="panel step-card boot boot-2" ref={cardRef}>
           <div className="panel-head">
             <span className="dot" />

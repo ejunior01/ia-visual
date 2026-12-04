@@ -13,6 +13,7 @@ export async function openStep(page: Page, lesson: string, step: number) {
   await page.goto(`#/${lesson}/${step}`);
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('.lab-loading')).toHaveCount(0);
+  await expect(page.locator('.fig-loading')).toHaveCount(0);
 }
 
 export const goal = (page: Page) => page.locator('.goal-box');
