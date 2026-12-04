@@ -1,7 +1,7 @@
 /**
  * Confere as citações literais do curso contra as fontes.
  *
- * Para cada aula, pega todo trecho em inglês entre aspas retas ("...") nos textos dos passos, nos desafios, nas dicas e nos quizzes,
+ * Para cada aula, pega todo trecho em inglês entre aspas retas ("...") fora de blocos de código nos textos dos passos, nos desafios, nas dicas e nos quizzes,
  * baixa as páginas listadas em `refs` da aula e falha se algum trecho não aparece em nenhuma delas.
  *
  * - Páginas de docs que servem markdown (code.claude.com, platform.claude.com) são baixadas na versão `.md`.
@@ -55,7 +55,7 @@ export function isSourceQuote(q: string): boolean {
   if (NOT_QUOTES.has(q)) return false;
   if (q.trim().split(/\s+/).length < 3) return false;
   if (PT.test(q)) return false;
-  if (/^[^A-Za-z0-9$]/.test(q) || /=|^\w+\(/.test(q)) return false;
+  if (/^[^A-Za-z0-9$`]/.test(q) || /=|^\w+\(/.test(q)) return false;
   return true;
 }
 
@@ -154,7 +154,8 @@ export function collect(): Found[] {
       if (qs) for (const q of qs) texts.push(q.q, q.why, ...q.options);
     }
     const seen = new Set<string>();
-    for (const t of texts) for (const mm of t.matchAll(/"([^"\n]{12,})"/g)) {
+    // strings dentro de blocos de código são código, não citações
+    for (const t of texts.map((x) => x.replace(/```[\s\S]*?```/g, ' '))) for (const mm of t.matchAll(/"([^"\n]{12,})"/g)) {
       const q = mm[1];
       if (!isSourceQuote(q) || seen.has(q)) continue;
       seen.add(q);

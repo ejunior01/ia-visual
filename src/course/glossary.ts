@@ -2,6 +2,10 @@
 export interface Term { term: string; aka?: string; def: string; lesson?: string }
 
 export const GLOSSARY: Term[] = [
+  { term: 'IChatClient', def: 'Interface do Microsoft.Extensions.AI para conversar com um modelo em .NET (GetResponseAsync e GetStreamingResponseAsync). Provedores como o SDK de C# da Anthropic a implementam.', lesson: 'net-ichatclient' },
+  { term: 'ChatClientBuilder', def: 'Monta um pipeline de IChatClient com chamadas Use* (cache, chamada de função, telemetria, logs). A primeira camada adicionada é a mais externa.', lesson: 'net-ichatclient' },
+  { term: 'Microsoft Agent Framework', aka: 'MAF', def: 'Framework da Microsoft para agentes e workflows em .NET e Python: AIAgent, sessões, ferramentas com aprovação, provedores de contexto e middleware.', lesson: 'net-agentes' },
+  { term: 'VectorData', aka: 'Microsoft.Extensions.VectorData', def: 'Abstrações de .NET para bancos vetoriais: registros com atributos, coleções com upsert e busca, e o mesmo código para vários provedores.', lesson: 'net-rag' },
   { term: 'A2A', aka: 'Agent2Agent', def: 'Protocolo aberto para agentes de sistemas diferentes conversarem: Agent Card, tarefas com ciclo de vida, mensagens e artefatos.', lesson: 'multiagentes' },
   { term: 'Agente', def: 'Um LLM que usa ferramentas em laço e decide sozinho o próximo passo com base no que observa, até concluir a tarefa.', lesson: 'loop-agente' },
   { term: 'Agent Skill', aka: 'skill', def: 'Pasta com um SKILL.md (frontmatter + instruções) e, opcionalmente, scripts, referências e assets, carregada sob demanda pelo agente.', lesson: 'skills-conceito' },

@@ -13,7 +13,8 @@ export type LabKind =
   | 'evals' | 'injection' | 'cost'
   | 'harness' | 'permissions' | 'hooks' | 'claudemd'
   | 'ann' | 'vision'
-  | 'ccterm' | 'cache' | 'extensions';
+  | 'ccterm' | 'cache' | 'extensions'
+  | 'meai';
 
 export interface LabRef {
   kind: LabKind;

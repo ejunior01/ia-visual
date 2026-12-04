@@ -1,10 +1,10 @@
 # IA Visual
 
-Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com os roadmaps AI Engineer e Claude Code do roadmap.sh mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, calculadoras de LoRA e quantização, evals e mais.
+Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com os roadmaps AI Engineer e Claude Code do roadmap.sh mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, um pipeline de `IChatClient` em C#, calculadoras de LoRA e quantização, evals e mais.
 
-- 13 módulos, 53 aulas, 42 laboratórios e 86 desafios que o curso detecta sozinho
+- 14 módulos, 58 aulas, 43 laboratórios e 93 desafios que o curso detecta sozinho
 - Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer) e [Claude Code](https://roadmap.sh/claude-code) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
-- Glossário com 90 termos, cada um ligado à aula onde aparece
+- Glossário com 94 termos, cada um ligado à aula onde aparece
 - Busca com `Ctrl+K`, progresso salvo no navegador, com exportar e importar
 - Sons opcionais e uma chuva de código no fundo que pode ser desligada (respeita `prefers-reduced-motion`)
 - Funciona offline em modo simulado. Aberto num visualizador do Claude, os laboratórios de prompt e de agente podem chamar o modelo de verdade.
@@ -26,6 +26,7 @@ Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RA
 | M11 | Claude Code | Claude Code no terminal: sessões, atalhos e comandos · Claude Code: CLAUDE.md e configurações · Permissões: allow, ask e deny · Hooks: regras sem exceção · Modelos, esforço, contexto e custo · Estendendo o Claude Code: MCP, plugins e estilos · Subagentes, skills e claude -p · Escalar com segurança: paralelismo e boas práticas |
 | M12 | Treinar, adaptar e acelerar | Fine-tuning com LoRA e QLoRA · Alinhamento: RLHF, DPO e GRPO · Quantização · Otimizações de inferência |
 | M13 | Em produção | Evals · Alucinação e limites · Segurança: injeção de prompt e a tríade letal · Ética, moderação e boas práticas de segurança · Custo, latência e observabilidade |
+| M14 | Trilha .NET | Microsoft.Extensions.AI: IChatClient e o pipeline · Agentes com o Microsoft Agent Framework · RAG em .NET: embeddings e VectorData · Um servidor MCP em C# · Projeto final: um agente de suporte em .NET |
 
 ## Rodando
 
@@ -75,7 +76,7 @@ O módulo Modelos na prática, as aulas de bancos vetoriais e de ética e os pas
 
 As aulas novas do módulo Harness e Claude Code seguem o [roadmap Claude Code do roadmap.sh](https://roadmap.sh/claude-code) ([PDF](https://roadmap.sh/pdfs/roadmaps/claude-code.pdf)) e foram escritas a partir da documentação oficial: CLI, modo interativo, comandos, checkpoints, modos de permissão, configuração de modelo, custos, cache de prompt, *Extend Claude Code*, MCP, plugins, output styles, status line, worktrees, agent teams e segurança.
 
-Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista as 134 fontes: documentação, guias, artigos e papers.
+Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos uma. A página **Recursos** do app lista as 148 fontes: documentação, guias, artigos e papers.
 
 ### Citações conferidas
 
@@ -88,5 +89,7 @@ npm run check:quotes
 ```
 
 O workflow `.github/workflows/quotes.yml` roda essa checagem toda segunda-feira e a cada push que muda as aulas, separado do deploy: quando uma fonte muda, a falha aponta a aula a revisar sem travar a publicação.
+
+A **Trilha .NET** foi escrita a partir da documentação da Microsoft ([Microsoft.Extensions.AI](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai), [Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/), [VectorData](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/overview)), do código-fonte de [dotnet/extensions](https://github.com/dotnet/extensions) (ordem do `ChatClientBuilder`, laço do `FunctionInvokingChatClient`, chave do cache), do [SDK de C# da Anthropic](https://platform.claude.com/docs/en/api/sdks/csharp) e do [SDK de MCP para C#](https://github.com/modelcontextprotocol/csharp-sdk). Pacotes do Agent Framework ainda saem como `--prerelease`.
 
 O visual é inspirado na estética de terminais e chuva de código da ficção científica dos anos 1990. Não usa nomes, personagens, falas nem marcas de nenhuma obra.

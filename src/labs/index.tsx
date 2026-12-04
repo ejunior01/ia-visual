@@ -9,6 +9,7 @@ import type { LabProps } from './kit';
 type LabModule = Record<string, ComponentType<LabProps>>;
 const loaders: Record<string, () => Promise<LabModule>> = {
   agents: () => import('./agents') as unknown as Promise<LabModule>,
+  dotnet: () => import('./dotnet') as unknown as Promise<LabModule>,
   claudecode: () => import('./claudecode') as unknown as Promise<LabModule>,
   fundamentals: () => import('./fundamentals') as unknown as Promise<LabModule>,
   harness: () => import('./harness') as unknown as Promise<LabModule>,
@@ -66,6 +67,7 @@ export const LABS: Record<LabKind, LabMeta> = {
   ccterm: { title: 'Terminal do Claude Code', about: 'Qual comando, /comando ou atalho resolve cada tarefa: sessões, contexto, rewind, prefixos.', comp: lab('claudecode', 'CcTermLab') },
   cache: { title: 'Cache de prompt', about: 'O que mantém e o que derruba o cache numa sessão do Claude Code.', comp: lab('claudecode', 'CacheLab') },
   extensions: { title: 'Qual extensão usar', about: 'CLAUDE.md, skill, subagente, hook, MCP ou plugin: o gatilho de cada um.', comp: lab('claudecode', 'ExtensionsLab') },
+  meai: { title: 'Pipeline de IChatClient', about: 'Monte um ChatClientBuilder com cache, chamada de função, telemetria e logs e veja a ordem das camadas mudar o resultado.', comp: lab('dotnet', 'MeaiLab') },
   cost: { title: 'Custo e latência', about: 'Modelo, cache e lote no custo mensal; trace de uma requisição.', comp: lab('production', 'CostLab') },
 };
 

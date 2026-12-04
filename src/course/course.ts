@@ -5,6 +5,7 @@ import { M5, M6 } from './agentes';
 import { M7, M8 } from './protocolos';
 import { M9, M10 } from './avancado';
 import { MH } from './harness';
+import { MDOTNET } from './dotnet';
 import { EXTRA_STEPS, L_ENGENHEIRO, L_ETICA, L_VETORIAL, MP } from './praticas';
 import { CC_EXTRA_STEPS, L_CC_CUSTO, L_CC_ESCALA, L_CC_EXTENSOES, L_CC_TERMINAL } from './claudecode';
 
@@ -70,6 +71,7 @@ export const MODULES: Module[] = ([
   M_CLAUDE_CODE,
   M9,
   withLessons(M10, [{ lesson: L_ETICA, after: 'seguranca' }]),
+  MDOTNET,
 ] as ModuleDef[]).map((m, i) => withExtras({ ...m, n: i + 1 }));
 
 export const LESSONS: (Lesson & { module: Module })[] = MODULES.flatMap((m) => m.lessons.map((l) => ({ ...l, module: m })));

@@ -12,7 +12,7 @@ describe('currículo', () => {
     const ids = LESSONS.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
     ids.forEach((id) => expect(id).toMatch(/^[a-z0-9-]+$/));
-    expect(MODULES).toHaveLength(13);
+    expect(MODULES).toHaveLength(14);
     MODULES.forEach((m, i) => expect(m.n).toBe(i + 1));
   });
 

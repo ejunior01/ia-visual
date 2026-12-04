@@ -118,3 +118,47 @@ test('o progresso fica salvo depois de recarregar', async ({ page }) => {
   await expect(page.locator('.lab-loading')).toHaveCount(0);
   await expectSolved(page);
 });
+
+// ---------------------------------------------------------------- trilha .NET: pipeline de IChatClient
+
+test('IChatClient: sem camadas o pedido de função volta; com UseFunctionInvocation a ferramenta roda', async ({ page }) => {
+  const errors = watchErrors(page);
+  await openStep(page, 'net-ichatclient', 3);
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expect(page.locator('.meai-trace')).toContainText('pedido de função que ninguém executou');
+  await expect(goal(page)).not.toHaveClass(/solved/);
+  await page.getByRole('button', { name: '+ .UseFunctionInvocation()' }).click();
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expectSolved(page);
+  expect(errors).toEqual([]);
+});
+
+test('IChatClient: telemetria por dentro do laço vê cada ida ao modelo', async ({ page }) => {
+  await openStep(page, 'net-ichatclient', 4);
+  await page.getByRole('button', { name: '+ .UseOpenTelemetry()' }).click();
+  await page.getByRole('button', { name: '+ .UseFunctionInvocation()' }).click();
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expect(goal(page)).not.toHaveClass(/solved/);
+  await page.getByRole('button', { name: 'subir .UseFunctionInvocation()' }).click();
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expectSolved(page);
+});
+
+test('IChatClient: cache por fora do laço responde a pergunta repetida', async ({ page }) => {
+  await openStep(page, 'net-ichatclient', 5);
+  await page.getByRole('button', { name: '+ .UseDistributedCache(cache)' }).click();
+  await page.getByRole('button', { name: '+ .UseFunctionInvocation()' }).click();
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expect(goal(page)).not.toHaveClass(/solved/);
+  await page.getByRole('button', { name: 'enviar a mesma pergunta de novo' }).click();
+  await expectSolved(page);
+});
+
+test('Agent Framework: aprovar a ferramenta leva à resposta', async ({ page }) => {
+  await openStep(page, 'net-agentes', 3);
+  await page.locator('label.check', { hasText: 'ferramenta exige aprovação' }).click();
+  await page.getByRole('button', { name: 'enviar a pergunta' }).click();
+  await expect(goal(page)).not.toHaveClass(/solved/);
+  await page.getByRole('button', { name: 'aprovar' }).click();
+  await expectSolved(page);
+});

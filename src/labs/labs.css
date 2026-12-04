@@ -227,3 +227,25 @@ select.field { width: auto; }
 @media (max-width: 560px) { .ext-row { grid-template-columns: 1fr; } }
 
 .lab-loading { padding: 28px; text-align: center; font-size: 13px; min-height: 160px; display: grid; place-items: center; }
+
+/* pipeline de IChatClient */
+.meai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.meai-h { font: 11px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.meai-stack { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.meai-stack li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--sunk); }
+.meai-stack li code { color: var(--bright); font-size: 12.5px; overflow-wrap: anywhere; }
+.meai-stack li.meai-inner { border-style: dashed; }
+.meai-cls { font: 11px var(--mono); color: var(--dim); }
+.meai-btns { margin-left: auto; display: flex; gap: 4px; }
+.meai-add { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.meai-code { margin-top: 10px; max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meai-ask { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.meai-approve { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 8px; border: 1px solid var(--amber); border-radius: var(--r); }
+.meai-trace { display: flex; flex-direction: column; gap: 4px; min-height: 140px; padding: 8px 10px; margin-bottom: 10px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r); font: 12px/1.5 var(--mono); }
+.meai-line { border-left: 2px solid var(--line-2); padding-left: 8px; overflow-wrap: anywhere; }
+.meai-line b { color: var(--bright); font-weight: normal; }
+.meai-line.model { border-color: var(--green); }
+.meai-line.tool { border-color: var(--amber); }
+.meai-line.hit { border-color: var(--green); color: var(--green); }
+.meai-line.warn { border-color: var(--red); }
+.meai-line.ok { border-color: var(--green); color: var(--green); }

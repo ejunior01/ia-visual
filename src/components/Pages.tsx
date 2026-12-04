@@ -238,6 +238,7 @@ const GROUPS = [
   { id: 'base', t: 'Fontes-base do curso' },
   { id: 'roadmap', t: 'Roadmap AI Engineer e fontes dos tópicos' },
   { id: 'harness', t: 'Harness e Claude Code' },
+  { id: 'dotnet', t: 'Trilha .NET' },
   { id: 'aprofundar', t: 'Para aprofundar' },
   { id: 'papers', t: 'Papers' },
 ] as const;
