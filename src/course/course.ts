@@ -1,4 +1,4 @@
-import type { LabRef, Lesson, Module, Step } from './types';
+import type { LabRef, Lesson, Module, ModuleDef, Step } from './types';
 import { M1, M2 } from './fundamentos';
 import { M3, M4 } from './prompts';
 import { M5, M6 } from './agentes';
@@ -11,7 +11,7 @@ import { CC_EXTRA_STEPS, L_CC_CUSTO, L_CC_ESCALA, L_CC_EXTENSOES, L_CC_TERMINAL 
 const ALL_EXTRAS = [...EXTRA_STEPS, ...CC_EXTRA_STEPS];
 
 /** Insere aulas novas sem mexer nos arquivos dos módulos. */
-function withLessons(m: Module, add: { lesson: Lesson; after: string | null }[]): Module {
+function withLessons(m: ModuleDef, add: { lesson: Lesson; after: string | null }[]): ModuleDef {
   const lessons = [...m.lessons];
   for (const { lesson, after } of add) {
     const i = after === null ? 0 : lessons.findIndex((l) => l.id === after) + 1;
@@ -37,7 +37,26 @@ function withExtras(m: Module): Module {
   };
 }
 
-export const MODULES: Module[] = [
+/**
+ * O arquivo harness.ts guarda as duas primeiras aulas (harness) e as de Claude Code; aqui elas viram dois módulos.
+ * O progresso é salvo por id de aula, então mudar o módulo de uma aula não perde nada.
+ */
+const HARNESS_LESSONS = ['o-que-e-harness', 'harness-longo'];
+const MH_ALL = withLessons(MH, [
+  { lesson: L_CC_TERMINAL, after: 'harness-longo' },
+  { lesson: L_CC_CUSTO, after: 'claude-code-hooks' },
+  { lesson: L_CC_EXTENSOES, after: 'claude-code-custo' },
+  { lesson: L_CC_ESCALA, after: 'claude-code-automacao' },
+]);
+const M_HARNESS: ModuleDef = { ...MH_ALL, lessons: MH_ALL.lessons.filter((l) => HARNESS_LESSONS.includes(l.id)) };
+const M_CLAUDE_CODE: ModuleDef = {
+  id: 'claude-code',
+  title: 'Claude Code',
+  tagline: 'Um harness pronto no terminal: sessões e comandos, CLAUDE.md, permissões, hooks, custo, extensões, subagentes e uso em escala.',
+  lessons: MH_ALL.lessons.filter((l) => !HARNESS_LESSONS.includes(l.id)),
+};
+
+export const MODULES: Module[] = ([
   withLessons(M1, [{ lesson: L_ENGENHEIRO, after: null }]),
   M2,
   MP,
@@ -47,15 +66,11 @@ export const MODULES: Module[] = [
   M6,
   M7,
   M8,
-  withLessons(MH, [
-    { lesson: L_CC_TERMINAL, after: 'harness-longo' },
-    { lesson: L_CC_CUSTO, after: 'claude-code-hooks' },
-    { lesson: L_CC_EXTENSOES, after: 'claude-code-custo' },
-    { lesson: L_CC_ESCALA, after: 'claude-code-automacao' },
-  ]),
+  M_HARNESS,
+  M_CLAUDE_CODE,
   M9,
   withLessons(M10, [{ lesson: L_ETICA, after: 'seguranca' }]),
-].map((m, i) => withExtras({ ...m, n: i + 1 }));
+] as ModuleDef[]).map((m, i) => withExtras({ ...m, n: i + 1 }));
 
 export const LESSONS: (Lesson & { module: Module })[] = MODULES.flatMap((m) => m.lessons.map((l) => ({ ...l, module: m })));
 

@@ -1,15 +1,14 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 import { PERM_SOLUTION } from '../ai/harness';
 
 /**
  * Módulo de harness e Claude Code. Tudo aqui vem das fontes em resources.ts (grupo "harness"), lidas em
  * dezembro de 2026. Citações literais ficam entre aspas e em inglês, como no original.
  */
-export const MH: Module = {
+export const MH: ModuleDef = {
   id: 'harness',
-  n: 9,
-  title: 'Harness e Claude Code',
-  tagline: 'O programa em volta do modelo: o laço, o contexto, as permissões e os hooks, e como o Claude Code organiza tudo isso.',
+  title: 'Harness',
+  tagline: 'O programa em volta do modelo: o laço de coletar contexto, agir e verificar, e como manter um agente trabalhando por várias sessões.',
   lessons: [
     {
       id: 'o-que-e-harness',

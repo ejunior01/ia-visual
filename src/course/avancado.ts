@@ -1,8 +1,7 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 
-export const M9: Module = {
+export const M9: ModuleDef = {
   id: 'treinar',
-  n: 10,
   title: 'Treinar, adaptar e acelerar',
   tagline: 'Fine-tuning com LoRA, alinhamento por preferência, quantização e as otimizações que tornam a inferência viável.',
   lessons: [
@@ -153,9 +152,8 @@ Para servir modelos abertos, o LLM Course cita frameworks como **TGI** e **vLLM*
   ],
 };
 
-export const M10: Module = {
+export const M10: ModuleDef = {
   id: 'producao',
-  n: 11,
   title: 'Em produção',
   tagline: 'Evals, alucinação, segurança, custo, latência e observabilidade.',
   lessons: [

@@ -1,8 +1,7 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 
-export const M3: Module = {
+export const M3: ModuleDef = {
   id: 'prompts',
-  n: 3,
   title: 'Engenharia de prompt',
   tagline: 'Clareza, contexto, exemplos, raciocínio e saídas que o seu código consegue usar.',
   lessons: [
@@ -177,9 +176,8 @@ E "Automation, Augmentation, and Agency as three ways of engaging with AI". Em r
   ],
 };
 
-export const M4: Module = {
+export const M4: ModuleDef = {
   id: 'ferramentas',
-  n: 4,
   title: 'Ferramentas',
   tagline: 'Como o modelo pede para executar código, e como desenhar ferramentas que ele usa bem.',
   lessons: [

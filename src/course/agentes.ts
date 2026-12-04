@@ -1,8 +1,7 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 
-export const M5: Module = {
+export const M5: ModuleDef = {
   id: 'rag',
-  n: 5,
   title: 'RAG: conhecimento sob demanda',
   tagline: 'Buscar a informação certa e colocá-la no contexto: chunking, busca híbrida, reranking e avaliação.',
   lessons: [
@@ -124,9 +123,8 @@ Ferramentas como Ragas automatizam isso com LLM como juiz; a métrica de fidelid
   ],
 };
 
-export const M6: Module = {
+export const M6: ModuleDef = {
   id: 'agentes',
-  n: 6,
   title: 'Agentes',
   tagline: 'O laço de ferramentas, workflows vs. agentes, contexto, multiagentes e o humano no controle.',
   lessons: [

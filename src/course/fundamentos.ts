@@ -1,8 +1,7 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 
-export const M1: Module = {
+export const M1: ModuleDef = {
   id: 'fundamentos',
-  n: 1,
   title: 'Fundamentos de LLMs',
   tagline: 'O que um modelo de linguagem realmente faz: tokens, probabilidades, contexto e treino.',
   lessons: [
@@ -224,9 +223,8 @@ O papel do **system prompt**, na mesma página: "Sets the model's behavior, pers
   ],
 };
 
-export const M2: Module = {
+export const M2: ModuleDef = {
   id: 'transformer',
-  n: 2,
   title: 'Por dentro do Transformer',
   tagline: 'Embeddings, atenção, a pilha de blocos e o que acontece na inferência.',
   lessons: [

@@ -1,4 +1,4 @@
-import type { Lesson, Module, Step } from './types';
+import type { Lesson, ModuleDef, Step } from './types';
 
 /**
  * Conteúdo vindo do roadmap AI Engineer do roadmap.sh (PDF e textos de cada tópico no repositório
@@ -59,9 +59,8 @@ A página [Roteiro](#/roteiro) mostra cada tópico do roadmap ao lado das aulas 
 
 // ---------------------------------------------------------------- módulo: modelos na prática
 
-export const MP: Module = {
+export const MP: ModuleDef = {
   id: 'modelos',
-  n: 3,
   title: 'Modelos na prática',
   tagline: 'Escolher entre modelos abertos e fechados, rodar modelos no seu computador e trabalhar com imagem e áudio.',
   lessons: [

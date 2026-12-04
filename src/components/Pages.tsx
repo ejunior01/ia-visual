@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { challengesOf, LESSONS, MODULES, TOTAL_CHALLENGES } from '../course/course';
 import { GLOSSARY } from '../course/glossary';
 import { RESOURCES } from '../course/resources';
 import { ROADMAPS } from '../course/roadmap';
 import type { LabKind } from '../course/types';
-import { LABS } from '../labs';
+import { LabLoading, LABS } from '../labs';
 import { href } from '../router';
 import { KEYS, read } from '../storage';
 import { stripAccents } from '../ai/text';
@@ -92,7 +92,9 @@ export function LabsPage({ kind }: { kind?: string }) {
         <div className="crumbs"><a href="#/lab">laboratório</a> / {kind}</div>
         <Decode as="h1" text={meta.title} />
         <p className="lede">{meta.about}</p>
-        <Comp key={kind} onState={() => {}} />
+        <Suspense fallback={<LabLoading />}>
+          <Comp key={kind} onState={() => {}} />
+        </Suspense>
         {lessons.length > 0 && (
           <p className="lede" style={{ marginTop: 16 }}>
             Usado em: {lessons.map((l, i) => <span key={l.id}>{i > 0 && ' · '}<a href={href({ page: 'lesson', id: l.id, step: 0 })}>{l.title}</a></span>)}

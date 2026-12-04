@@ -225,3 +225,5 @@ select.field { width: auto; }
 .ext-row.ok { border-left-color: var(--green); }
 .ext-row.bad { border-left-color: var(--red); }
 @media (max-width: 560px) { .ext-row { grid-template-columns: 1fr; } }
+
+.lab-loading { padding: 28px; text-align: center; font-size: 13px; min-height: 160px; display: grid; place-items: center; }

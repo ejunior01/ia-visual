@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { challengeKey, findLesson, stepLab } from '../course/course';
 import { RES } from '../course/resources';
 import type { LabState } from '../course/types';
-import { LABS } from '../labs';
+import { LabLoading, LABS } from '../labs';
 import { href } from '../router';
 import { KEYS, write } from '../storage';
 import { play } from '../sound';
@@ -139,7 +139,9 @@ export function LessonView({ id, step }: { id: string; step: number }) {
         </div>
         {Lab && lab && (
           <div className="lab-wrap boot boot-3">
-            <Lab key={labKey} params={lab.params} onState={onState} />
+            <Suspense fallback={<LabLoading />}>
+              <Lab key={labKey} params={lab.params} onState={onState} />
+            </Suspense>
           </div>
         )}
       </div>

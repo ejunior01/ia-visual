@@ -59,3 +59,6 @@ export interface Module {
   tagline: string;
   lessons: Lesson[];
 }
+
+/** Módulo como escrito nos arquivos de aula: o número vem da posição em course.ts. */
+export type ModuleDef = Omit<Module, 'n'>;

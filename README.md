@@ -2,7 +2,7 @@
 
 Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com os roadmaps AI Engineer e Claude Code do roadmap.sh mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, calculadoras de LoRA e quantização, evals e mais.
 
-- 12 módulos, 53 aulas, 42 laboratórios e 86 desafios que o curso detecta sozinho
+- 13 módulos, 53 aulas, 42 laboratórios e 86 desafios que o curso detecta sozinho
 - Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer) e [Claude Code](https://roadmap.sh/claude-code) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
 - Glossário com 90 termos, cada um ligado à aula onde aparece
 - Busca com `Ctrl+K`, progresso salvo no navegador, com exportar e importar
@@ -22,9 +22,10 @@ Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RA
 | M07 | Agentes | O laço do agente · Workflows ou agentes? · Engenharia de contexto · Multiagentes e A2A · Humano no controle e middleware |
 | M08 | Model Context Protocol | Por que MCP e como é a arquitetura · Ferramentas, recursos e prompts · O protocolo sem estado e a entrada do usuário |
 | M09 | Agent Skills | Skills e a divulgação progressiva · Escrevendo um SKILL.md |
-| M10 | Harness e Claude Code | O que é um harness · Harness para tarefas longas · Claude Code no terminal: sessões, atalhos e comandos · Claude Code: CLAUDE.md e configurações · Permissões: allow, ask e deny · Hooks: regras sem exceção · Modelos, esforço, contexto e custo · Estendendo o Claude Code: MCP, plugins e estilos · Subagentes, skills e claude -p · Escalar com segurança: paralelismo e boas práticas |
-| M11 | Treinar, adaptar e acelerar | Fine-tuning com LoRA e QLoRA · Alinhamento: RLHF, DPO e GRPO · Quantização · Otimizações de inferência |
-| M12 | Em produção | Evals · Alucinação e limites · Segurança: injeção de prompt e a tríade letal · Ética, moderação e boas práticas de segurança · Custo, latência e observabilidade |
+| M10 | Harness | O que é um harness · Harness para tarefas longas |
+| M11 | Claude Code | Claude Code no terminal: sessões, atalhos e comandos · Claude Code: CLAUDE.md e configurações · Permissões: allow, ask e deny · Hooks: regras sem exceção · Modelos, esforço, contexto e custo · Estendendo o Claude Code: MCP, plugins e estilos · Subagentes, skills e claude -p · Escalar com segurança: paralelismo e boas práticas |
+| M12 | Treinar, adaptar e acelerar | Fine-tuning com LoRA e QLoRA · Alinhamento: RLHF, DPO e GRPO · Quantização · Otimizações de inferência |
+| M13 | Em produção | Evals · Alucinação e limites · Segurança: injeção de prompt e a tríade letal · Ética, moderação e boas práticas de segurança · Custo, latência e observabilidade |
 
 ## Rodando
 
@@ -44,11 +45,17 @@ npm test
 npm run build
 ```
 
-Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógica dos laboratórios fica em `src/ai` (funções puras, testadas), as aulas em `src/course` e os componentes dos laboratórios em `src/labs`. Os testes verificam a lógica e também o currículo: cada desafio precisa ser falso no estado vazio, verdadeiro com a solução e alcançável no laboratório.
+```bash
+npm run e2e
+```
+
+Stack: React 19, TypeScript estrito, Vite 7 e Vitest. Não há backend: a lógica dos laboratórios fica em `src/ai` (funções puras, testadas), as aulas em `src/course` e os componentes dos laboratórios em `src/labs`. Os testes verificam a lógica e também o currículo: cada desafio precisa ser falso no estado vazio, verdadeiro com a solução e alcançável no laboratório. Os laboratórios carregam sob demanda (`React.lazy`), um arquivo por grupo.
+
+Os testes ponta a ponta (`e2e/`, Playwright, contra o build de produção) abrem cada passo de cada aula no desktop e num celular emulado: sem erro no console, sem markdown cru e sem rolagem horizontal. Também resolvem desafios pela interface: todos os quizzes e os laboratórios de terminal, cache, extensões, busca vetorial, tokens de imagem e quantização. Rode `npm run build` antes; `npm run e2e` sobe o preview sozinho.
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` roda os testes, faz o build e publica no GitHub Pages a cada push na `main`. No repositório, ative **Settings → Pages → Source: GitHub Actions**. Em repositório privado, o GitHub Pages exige um plano pago; num plano gratuito, torne o repositório público.
+O workflow em `.github/workflows/pages.yml` roda os testes, faz o build, roda os testes ponta a ponta e publica no GitHub Pages a cada push na `main`. No repositório, ative **Settings → Pages → Source: GitHub Actions**. Em repositório privado, o GitHub Pages exige um plano pago; num plano gratuito, torne o repositório público.
 
 ## Fontes e créditos
 
@@ -72,7 +79,7 @@ Cada aula mostra as suas fontes, e os testes exigem que toda aula cite ao menos 
 
 ### Citações conferidas
 
-Toda afirmação técnica das aulas vem de uma fonte. Trechos citados ficam entre aspas, em inglês, como no original; simplificações, contas e exemplos nossos estão marcados como tais. Em dezembro de 2026 os módulos originais (M01 a M09, M11 e M12) foram auditados contra as fontes: números sem fonte saíram ou ganharam uma, e o que estava desatualizado foi corrigido (por exemplo, os modelos Claude 5.5 não aceitam mais `temperature`, `top_p` e `top_k`, e o orçamento fixo de pensamento deu lugar ao pensamento adaptativo).
+Toda afirmação técnica das aulas vem de uma fonte. Trechos citados ficam entre aspas, em inglês, como no original; simplificações, contas e exemplos nossos estão marcados como tais. Em dezembro de 2026 os módulos originais (M01 a M09, M12 e M13) foram auditados contra as fontes: números sem fonte saíram ou ganharam uma, e o que estava desatualizado foi corrigido (por exemplo, os modelos Claude 5.5 não aceitam mais `temperature`, `top_p` e `top_k`, e o orçamento fixo de pensamento deu lugar ao pensamento adaptativo).
 
 O script `scripts/check-quotes.ts` extrai cada citação em inglês das aulas, baixa as páginas listadas nas fontes daquela aula (a versão `.md` das docs do Claude e do Claude Code, o texto completo dos papers do arXiv) e falha se algum trecho não estiver mais lá:
 

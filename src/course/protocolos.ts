@@ -1,8 +1,7 @@
-import type { Module } from './types';
+import type { ModuleDef } from './types';
 
-export const M7: Module = {
+export const M7: ModuleDef = {
   id: 'mcp',
-  n: 7,
   title: 'Model Context Protocol',
   tagline: 'Um padrão aberto para conectar aplicações de IA a ferramentas e dados. Versão 2026-07-28.',
   lessons: [
@@ -141,9 +140,8 @@ Segurança: um servidor MCP é código de terceiros com acesso aos seus dados. I
   ],
 };
 
-export const M8: Module = {
+export const M8: ModuleDef = {
   id: 'skills',
-  n: 8,
   title: 'Agent Skills',
   tagline: 'Pacotes de instruções, scripts e referências que o agente carrega só quando precisa.',
   lessons: [
