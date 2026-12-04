@@ -1,13 +1,13 @@
 # IA Visual
 
-Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com os roadmaps AI Engineer e Claude Code do roadmap.sh mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, um pipeline de `IChatClient` em C#, calculadoras de LoRA e quantização, evals e mais.
+Curso interativo em português sobre LLMs, engenharia de prompt, ferramentas, RAG, agentes, MCP, Agent Skills, harness e Claude Code, com quatro roadmaps do roadmap.sh (AI Engineer, Claude Code, Prompt Engineering e AI Agents) mapeados item por item. Cada aula alterna texto curto com um laboratório que roda no navegador: tokenizador BPE, mapa de atenção, busca híbrida com reranking, busca vetorial aproximada num grafo, custo de imagens em tokens, um agente ReAct, um servidor MCP simulado, um validador de `SKILL.md`, simuladores de harness, permissões e hooks do Claude Code, um terminal de comandos do Claude Code, um simulador de cache de prompt, um pipeline de `IChatClient` em C#, calculadoras de LoRA e quantização, evals e mais.
 
 - 14 módulos, 58 aulas, 43 laboratórios e 93 desafios que o curso detecta sozinho
-- Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer) e [Claude Code](https://roadmap.sh/claude-code) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
+- Página **Roteiro**: cada tópico dos roadmaps [AI Engineer](https://roadmap.sh/ai-engineer), [Claude Code](https://roadmap.sh/claude-code), [Prompt Engineering](https://roadmap.sh/prompt-engineering) e [AI Agents](https://roadmap.sh/ai-agents) com as aulas que o cobrem, o que só é citado e o que fica fora do curso
 - Glossário com 94 termos, cada um ligado à aula onde aparece
 - Busca com `Ctrl+K`, progresso salvo no navegador, com exportar e importar
 - Sons opcionais e uma chuva de código no fundo que pode ser desligada (respeita `prefers-reduced-motion`)
-- Funciona offline em modo simulado. Aberto num visualizador do Claude, os laboratórios de prompt e de agente podem chamar o modelo de verdade.
+- Funciona offline em modo simulado. Aberto num visualizador do Claude, quatro laboratórios chamam o modelo de verdade: prompt, agente, busca híbrida (o Claude responde só com os trechos recuperados) e evals (o Claude como juiz, com os vereditos lidos por código).
 
 ## Módulos
 

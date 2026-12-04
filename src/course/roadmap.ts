@@ -349,9 +349,266 @@ export const CLAUDE_CODE: RoadmapSection[] = [
   },
 ];
 
+/** Roadmap Prompt Engineering, na ordem do PDF (https://roadmap.sh/pdfs/roadmaps/prompt-engineering.pdf), lido em dezembro de 2026. */
+export const PROMPT_ENGINEERING: RoadmapSection[] = [
+  {
+    id: 'pe-intro',
+    t: 'Introduction',
+    items: [
+      { t: 'LLMs and how they work?', lessons: ['o-que-e-llm'] },
+      { t: 'What is a Prompt?', lessons: ['anatomia-prompt'] },
+      { t: 'What is Prompt Engineering?', lessons: ['anatomia-prompt'] },
+    ],
+  },
+  {
+    id: 'pe-termos',
+    t: 'Common Terminology',
+    items: [
+      { t: 'LLM', lessons: ['o-que-e-llm'] },
+      { t: 'Tokens', lessons: ['tokens'] },
+      { t: 'Context Window', lessons: ['contexto'] },
+      { t: 'Hallucination', lessons: ['alucinacao'] },
+      { t: 'Agents', lessons: ['loop-agente'] },
+      { t: 'Prompt Injection', lessons: ['seguranca'] },
+      { t: 'Model Weights / Parameters', lessons: ['arquitetura'] },
+      { t: 'Fine-Tuning vs Prompt Engg.', lessons: ['fine-tuning'] },
+      { t: 'AI vs AGI', lessons: ['engenheiro-de-ia'] },
+      { t: 'RAG', lessons: ['o-que-e-rag'] },
+    ],
+  },
+  {
+    id: 'pe-modelos',
+    t: 'Models offered by OpenAI, Google, Anthropic, Meta, xAI',
+    items: [
+      { t: 'OpenAI, Google, Anthropic, Meta, xAI', lessons: ['escolher-modelo', 'modelos-abertos'], partial: true, note: 'O curso compara modelos abertos e fechados e usa o Claude nos exemplos; não apresenta o catálogo de cada empresa.' },
+    ],
+  },
+  {
+    id: 'pe-config',
+    t: 'LLM Configuration',
+    items: [
+      { t: 'Temperature', lessons: ['amostragem'] },
+      { t: 'Top-K', lessons: ['amostragem'] },
+      { t: 'Top-P', lessons: ['amostragem'] },
+      { t: 'Max Tokens', lessons: ['contexto'] },
+      { t: 'Stop Sequences', lessons: [] },
+      { t: 'Structured Outputs', lessons: ['saida-estruturada'] },
+      { t: 'Repetition Penalties', lessons: ['amostragem'] },
+      { t: 'Frequency Penalty', lessons: ['amostragem'] },
+      { t: 'Presence Penalty', lessons: ['amostragem'] },
+    ],
+  },
+  {
+    id: 'pe-tecnicas',
+    t: 'Prompting Techniques',
+    items: [
+      { t: 'Zero-Shot Prompting', lessons: ['exemplos'] },
+      { t: 'One-Shot / Few-Shot Prompting', lessons: ['exemplos'] },
+      { t: 'System Prompting', lessons: ['anatomia-prompt'] },
+      { t: 'Role Prompting', lessons: ['anatomia-prompt'] },
+      { t: 'Contextual Prompting', lessons: ['anatomia-prompt'] },
+      { t: 'Step-back Prompting', lessons: [] },
+      { t: 'Chain of Thought (CoT) Prompting', lessons: ['raciocinio'] },
+      { t: 'Self-Consistency Prompting', lessons: ['raciocinio'] },
+      { t: 'Tree of Thoughts (ToT) Prompting', lessons: ['raciocinio'], partial: true },
+      { t: 'ReAct Prompting', lessons: ['raciocinio', 'loop-agente'] },
+      { t: 'Automatic Prompt Engineering / Use LLM to generate Prompts', lessons: [] },
+    ],
+  },
+  {
+    id: 'pe-confiabilidade',
+    t: 'Improving Reliability',
+    items: [
+      { t: 'Prompt Debiasing', lessons: ['exemplos'], partial: true, note: 'A aula mostra o viés de rótulo dos exemplos few-shot, não técnicas de debiasing.' },
+      { t: 'Prompt Ensembling', lessons: ['raciocinio'], partial: true, note: 'A autoconsistência (votar entre várias respostas) é um tipo de ensemble.' },
+      { t: 'LLM Self Evaluation', lessons: ['evals'], partial: true, note: 'A aula trata o LLM como juiz de outras respostas.' },
+      { t: 'Calibrating LLMs', lessons: [] },
+    ],
+  },
+  {
+    id: 'pe-praticas',
+    t: 'Prompting Best Practices',
+    items: [
+      { t: 'Provide few-shot examples for structure or output style you need', lessons: ['exemplos'] },
+      { t: 'Keep your prompts short and concise', lessons: ['anatomia-prompt'], partial: true },
+      { t: 'Ask for structured output if it helps e.g. JSON, XML, Markdown, CSV etc', lessons: ['saida-estruturada'] },
+      { t: 'Use variables / placeholders in your prompts for easier configuration', lessons: [] },
+      { t: 'Prioritize giving clearer instructions over adding constraints', lessons: ['anatomia-prompt'], partial: true },
+      { t: 'Control the maximum output length', lessons: ['contexto'] },
+      { t: 'Experiment with input formats and writing styles', lessons: [] },
+      { t: 'Tune sampling (temperature, top-k, top-p) for determinism vs creativity', lessons: ['amostragem'], note: 'Os modelos Claude 5.5 não aceitam mais esses parâmetros; a aula explica.' },
+      { t: 'Guard against prompt injection; sanitize user text', lessons: ['seguranca'] },
+      { t: 'Automate evaluation; integrate unit tests for outputs', lessons: ['evals'] },
+      { t: 'Document and track prompt versions', lessons: ['evals'], partial: true },
+      { t: 'Optimize for latency & cost in production pipelines', lessons: ['custo-latencia'] },
+      { t: 'Document decisions, failures, and learnings for future devs', lessons: [] },
+      { t: 'Delimit different sections with triple backticks or XML tags', lessons: ['anatomia-prompt'] },
+    ],
+  },
+  {
+    id: 'pe-redteam',
+    t: 'AI Red Teaming',
+    items: [{ t: 'AI Red Teaming', lessons: ['seguranca'], partial: true, note: 'A aula trata ataques de injeção e defesas, não um processo de red teaming.' }],
+  },
+];
+
+/** Roadmap AI Agents, na ordem do PDF (https://roadmap.sh/pdfs/roadmaps/ai-agents.pdf), lido em dezembro de 2026. */
+export const AI_AGENTS: RoadmapSection[] = [
+  {
+    id: 'ag-prereq',
+    t: 'Learn the Pre-requisites',
+    items: [
+      { t: 'Basic Backend Development', lessons: [], note: 'Pré-requisito: o curso assume.' },
+      { t: 'Git and Terminal Usage', lessons: [], note: 'Pré-requisito: o curso assume.' },
+      { t: 'REST API Knowledge', lessons: [], note: 'Pré-requisito: o curso assume.' },
+    ],
+  },
+  {
+    id: 'ag-llm',
+    t: 'LLM Fundamentals',
+    items: [
+      { t: 'Transformer Models and LLMs', lessons: ['o-que-e-llm', 'arquitetura'] },
+      { t: 'Tokenization', lessons: ['tokens'] },
+      { t: 'Context Windows', lessons: ['contexto'] },
+      { t: 'Token Based Pricing', lessons: ['contexto', 'custo-latencia'] },
+      { t: 'Temperature', lessons: ['amostragem'] },
+      { t: 'Top-p', lessons: ['amostragem'] },
+      { t: 'Frequency Penalty', lessons: ['amostragem'] },
+      { t: 'Presence Penalty', lessons: ['amostragem'] },
+      { t: 'Stopping Criteria', lessons: ['tool-use'], partial: true, note: 'O stop_reason aparece no ciclo de tool use; stop sequences, não.' },
+      { t: 'Max Length', lessons: ['contexto'] },
+      { t: 'Streamed vs Unstreamed Responses', lessons: ['custo-latencia', 'net-ichatclient'] },
+      { t: 'Reasoning vs Standard Models', lessons: ['raciocinio', 'claude-code-custo'] },
+      { t: 'Fine-tuning vs Prompt Engineering', lessons: ['fine-tuning'] },
+      { t: 'Embeddings and Vector Search', lessons: ['embeddings', 'bancos-vetoriais'] },
+      { t: 'Understand the Basics of RAG', lessons: ['o-que-e-rag'] },
+      { t: 'Pricing of Common Models', lessons: ['contexto', 'custo-latencia'] },
+      { t: 'Open Weight Models', lessons: ['modelos-abertos'] },
+      { t: 'Closed Weight Models', lessons: ['escolher-modelo'] },
+      { t: 'Model Families and Licences', lessons: ['modelos-abertos'], partial: true },
+    ],
+  },
+  {
+    id: 'ag-101',
+    t: 'AI Agents 101',
+    items: [
+      { t: 'What are AI Agents?', lessons: ['loop-agente'] },
+      { t: 'What are Tools?', lessons: ['tool-use'] },
+      { t: 'Agent Loop: Perception, Reason and Plan, Acting, Observation & Reflection', lessons: ['loop-agente', 'o-que-e-harness'] },
+      { t: 'Example Usecases: Code generation', lessons: ['claude-code-terminal'] },
+      { t: 'Example Usecases: Personal assistant, Data analysis, Web Scraping, NPC / Game AI', lessons: [] },
+    ],
+  },
+  {
+    id: 'ag-prompt',
+    t: 'Prompt Engineering',
+    items: [
+      { t: 'What is Prompt Engineering', lessons: ['anatomia-prompt'] },
+      { t: 'Be specific in what you want', lessons: ['anatomia-prompt'] },
+      { t: 'Provide additional context', lessons: ['anatomia-prompt'] },
+      { t: 'Use relevant technical terms', lessons: [] },
+      { t: 'Use Examples in your Prompt', lessons: ['exemplos'] },
+      { t: 'Iterate and Test your Prompts', lessons: ['evals'] },
+      { t: 'Specify Length, format etc', lessons: ['anatomia-prompt', 'saida-estruturada'] },
+    ],
+  },
+  {
+    id: 'ag-tools',
+    t: 'Tools / Actions',
+    items: [
+      { t: 'Tool Definition: Name and Description, Input / Output Schema, Usage Examples', lessons: ['boas-ferramentas'] },
+      { t: 'Tool Definition: Error Handling', lessons: ['tool-use', 'boas-ferramentas'] },
+      { t: 'Examples of Tools: File System Access', lessons: ['o-que-e-harness', 'claude-code-permissoes'] },
+      { t: 'Examples of Tools: Email / Slack / SMS', lessons: ['humano-no-loop'], partial: true, note: 'O laboratório tem uma ferramenta de e-mail com aprovação humana.' },
+      { t: 'Examples of Tools: Web Search, Code Execution / REPL, Database Queries, API Requests', lessons: [] },
+    ],
+  },
+  {
+    id: 'ag-mcp',
+    t: 'Model Context Protocol (MCP)',
+    items: [
+      { t: 'Core Components: MCP Hosts, MCP Client, MCP Servers', lessons: ['mcp-arquitetura'] },
+      { t: 'Creating MCP Servers', lessons: ['net-mcp'] },
+      { t: 'Deployment Modes: Local Desktop, Remote / Cloud', lessons: ['mcp-arquitetura', 'net-mcp'] },
+    ],
+  },
+  {
+    id: 'ag-memoria',
+    t: 'Agent Memory',
+    items: [
+      { t: 'What is Agent Memory?', lessons: ['contexto-agentes'] },
+      { t: 'Short Term Memory / Within Prompt', lessons: ['contexto-agentes'] },
+      { t: 'Long Term Memory', lessons: ['contexto-agentes', 'claude-code-memoria'], partial: true },
+      { t: 'Vector DB / SQL / Custom', lessons: ['bancos-vetoriais'], partial: true },
+      { t: 'Episodic vs Semantic Memory', lessons: [] },
+      { t: 'RAG and Vector Databases', lessons: ['o-que-e-rag', 'bancos-vetoriais'] },
+      { t: 'User Profile Storage', lessons: [] },
+      { t: 'Summarization / Compression', lessons: ['contexto-agentes'] },
+      { t: 'Forgetting / Aging Strategies', lessons: ['contexto-agentes'], partial: true },
+    ],
+  },
+  {
+    id: 'ag-arquiteturas',
+    t: 'Agent Architectures',
+    items: [
+      { t: 'RAG Agent', lessons: ['o-que-e-rag', 'net-rag'] },
+      { t: 'ReAct (Reason + Act)', lessons: ['loop-agente', 'raciocinio'] },
+      { t: 'Chain of Thought (CoT)', lessons: ['raciocinio'] },
+      { t: 'Planner Executor', lessons: ['workflows'], partial: true, note: 'Próximo do padrão orquestrador e trabalhadores.' },
+      { t: 'DAG Agents', lessons: ['workflows'], partial: true },
+      { t: 'Tree-of-Thought', lessons: ['raciocinio'], partial: true },
+    ],
+  },
+  {
+    id: 'ag-construir',
+    t: 'Building Agents',
+    items: [
+      { t: 'Manual (from scratch): Direct LLM API calls', lessons: ['tool-use'] },
+      { t: 'Implementing the agent loop', lessons: ['loop-agente'] },
+      { t: 'Parsing model output', lessons: ['saida-estruturada'] },
+      { t: 'Error & Rate-limit handling', lessons: [] },
+      { t: 'LLM Native "Function Calling": Anthropic Tool Use', lessons: ['tool-use'] },
+      { t: 'LLM Native "Function Calling": OpenAI Functions Calling, OpenAI Assistant API, Gemini Function Calling', lessons: [] },
+      { t: 'Building Using Frameworks: Langchain, LlamaIndex, Haystack, AutoGen, CrewAI, Smol Depot', lessons: [], note: 'O curso usa o Microsoft Agent Framework (trilha .NET), que não está nessa lista.' },
+    ],
+  },
+  {
+    id: 'ag-avaliacao',
+    t: 'Evaluation and Testing',
+    items: [
+      { t: 'Metrics to Track', lessons: ['evals', 'busca-hibrida'] },
+      { t: 'Unit Testing for Individual Tools', lessons: ['net-projeto'] },
+      { t: 'Integration Testing for Flows', lessons: ['net-projeto'], partial: true },
+      { t: 'Human in the Loop Evaluation', lessons: ['evals'], partial: true },
+      { t: 'Frameworks: LangSmith, DeepEval, Ragas', lessons: ['busca-hibrida'], partial: true, note: 'Só o Ragas é citado.' },
+    ],
+  },
+  {
+    id: 'ag-monitor',
+    t: 'Debugging and Monitoring',
+    items: [
+      { t: 'Structured logging & tracing', lessons: ['custo-latencia', 'net-ichatclient'] },
+      { t: 'Observability Tools: LangSmith, Helicone, LangFuse, openllmetry', lessons: ['custo-latencia'], partial: true, note: 'O curso usa as convenções de GenAI do OpenTelemetry, não essas ferramentas.' },
+    ],
+  },
+  {
+    id: 'ag-seguranca',
+    t: 'Security & Ethics',
+    items: [
+      { t: 'Prompt Injection / Jailbreaks', lessons: ['seguranca'] },
+      { t: 'Tool sandboxing / Permissioning', lessons: ['claude-code-permissoes', 'claude-code-escala', 'humano-no-loop'] },
+      { t: 'Data Privacy + PII Redaction', lessons: ['humano-no-loop'], partial: true },
+      { t: 'Bias & Toxicity Guardrails', lessons: ['seguranca-etica'] },
+      { t: 'Safety + Red Team Testing', lessons: ['seguranca'], partial: true },
+    ],
+  },
+];
+
 export interface Roadmap { id: string; t: string; url: string; pdf: string; sections: RoadmapSection[] }
 
 export const ROADMAPS: Roadmap[] = [
   { id: 'ai-engineer', t: 'AI Engineer', url: 'https://roadmap.sh/ai-engineer', pdf: 'https://roadmap.sh/pdfs/roadmaps/ai-engineer.pdf', sections: AI_ENGINEER },
   { id: 'claude-code', t: 'Claude Code', url: 'https://roadmap.sh/claude-code', pdf: 'https://roadmap.sh/pdfs/roadmaps/claude-code.pdf', sections: CLAUDE_CODE },
+  { id: 'prompt-engineering', t: 'Prompt Engineering', url: 'https://roadmap.sh/prompt-engineering', pdf: 'https://roadmap.sh/pdfs/roadmaps/prompt-engineering.pdf', sections: PROMPT_ENGINEERING },
+  { id: 'ai-agents', t: 'AI Agents', url: 'https://roadmap.sh/ai-agents', pdf: 'https://roadmap.sh/pdfs/roadmaps/ai-agents.pdf', sections: AI_AGENTS },
 ];

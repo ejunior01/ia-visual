@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { runTool, TOOLS } from '../ai/agent';
 import { chunk, chunkAnswer, conceptsOf, DOCS, evaluate, MANUAL, MANUAL_QUERY, QUERIES, search, type ChunkStrategy, type SearchMode } from '../ai/rag';
+import { ragPrompt } from '../ai/live';
 import { lintTool } from '../ai/schema';
 import { fmt } from '../ai/text';
 import { play } from '../sound';
-import { Check, Frame, Json, Seg, Slider, Stat, useReport, type LabProps } from './kit';
+import { Check, Frame, Json, LiveRun, Seg, Slider, Stat, useReport, type LabProps } from './kit';
 
 // ---------- ciclo de tool use (Messages API) ----------
 
@@ -225,6 +226,11 @@ export function RetrievalLab({ onState }: LabProps) {
           </table>
         </div>
       </div>
+      <LiveRun
+        label={`responder com o Claude usando os ${Math.min(k, res.length)} primeiros trechos`}
+        build={() => [{ role: 'user', content: ragPrompt(q, res.slice(0, k).map((r) => DOCS.find((x) => x.id === r.id)!)) }]}
+      />
+      <p className="lab-note muted">Ao vivo, o Claude recebe só os k primeiros trechos desta busca. Mude o modo ou o k e veja a resposta mudar com o que foi recuperado.</p>
     </Frame>
   );
 }

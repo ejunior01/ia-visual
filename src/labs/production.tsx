@@ -3,13 +3,15 @@ import { attackOutcome, EVAL_CASES, NO_DEFENSES, runEval, type Attack, type Defe
 import { fmt } from '../ai/text';
 import { play } from '../sound';
 import { burst } from '../components/Rain';
-import { Check, Frame, Seg, Slider, Stat, useReport, type LabProps } from './kit';
+import { judgePrompt, parseVerdicts } from '../ai/live';
+import { Check, Frame, LiveRun, Seg, Slider, Stat, useReport, type LabProps } from './kit';
 
 // ---------- evals ----------
 
 export function EvalsLab({ onState }: LabProps) {
   const [grader, setGrader] = useState<Grader>('exato');
   const [flagged, setFlagged] = useState<number | null>(null);
+  const [liveVerdict, setLiveVerdict] = useState<Record<string, boolean> | null>(null);
   const v1 = runEval('v1', grader);
   const v2 = runEval('v2', grader);
   const regressions = v2.rows.map((r, i) => (!r.pass && v1.rows[i].pass ? i : -1)).filter((i) => i >= 0);
@@ -32,7 +34,7 @@ export function EvalsLab({ onState }: LabProps) {
           <thead><tr><th>entrada</th><th>esperado</th><th>v1</th><th>v2</th></tr></thead>
           <tbody>
             {EVAL_CASES.map((c, i) => (
-              <tr key={i} className={`click${flagged === i ? ' sel' : ''}`} onClick={() => { setFlagged(i); play(regressions.includes(i) ? 'success' : 'tick'); if (regressions.includes(i)) burst(); }}>
+              <tr key={i} className={`click${flagged === i ? ' sel' : ''}`} onClick={() => { setFlagged(i); setLiveVerdict(null); play(regressions.includes(i) ? 'success' : 'tick'); if (regressions.includes(i)) burst(); }}>
                 <td>{c.input}</td>
                 <td className="mono muted">{c.expected}</td>
                 <td className={v1.rows[i].pass ? 'pass' : 'fail'} title={v1.rows[i].note}>{v1.rows[i].pass ? '✓' : '✗'} <small className="muted">{v1.rows[i].note}</small></td>
@@ -44,6 +46,23 @@ export function EvalsLab({ onState }: LabProps) {
       </div>
       {flagged !== null && (
         <p className="lab-note">{regressions.includes(flagged) ? <span className="ok-t">Achou: o v2 quebrou um caso que o v1 acertava. Melhorar a média não basta; investigue antes de publicar.</span> : 'Esse caso não é uma regressão (v1 já errava, ou os dois acertam). Procure outra linha.'}</p>
+      )}
+      {flagged !== null && (
+        <LiveRun
+          key={flagged}
+          label="julgar v1 e v2 deste caso com o Claude"
+          build={() => {
+            const c = EVAL_CASES[flagged];
+            return [{ role: 'user', content: judgePrompt({ input: c.input, expected: c.expected, outputs: [{ label: 'v1', text: c.v1 }, { label: 'v2', text: c.v2 }] }) }];
+          }}
+          onDone={(t) => setLiveVerdict(parseVerdicts(t))}
+        />
+      )}
+      {flagged !== null && liveVerdict && Object.keys(liveVerdict).length > 0 && (
+        <p className="lab-note">
+          Vereditos lidos da resposta: {Object.entries(liveVerdict).map(([v, ok]) => `${v} ${ok ? 'aprova' : 'reprova'}`).join(' · ')}.
+          Compare com o juiz simulado: quando discordam, quem calibra é um rótulo humano.
+        </p>
       )}
       <p className="lab-note muted">Clique numa linha para marcá-la. O juiz simulado tolera formato e julga pelo sentido; um juiz de verdade também erra e precisa ser calibrado contra rótulos humanos.</p>
     </Frame>

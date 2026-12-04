@@ -160,7 +160,7 @@ export function Glossary() {
   );
 }
 
-// ---------- roteiro (roadmap.sh AI Engineer) ----------
+// ---------- roteiro (roadmaps do roadmap.sh) ----------
 
 export function Roadmap() {
   const { progress } = useProgress();
@@ -177,7 +177,7 @@ export function Roadmap() {
       <Decode as="h1" text="Roteiro" />
       <p className="lede">
         Roadmaps do roadmap.sh, item por item, na ordem dos PDFs, com as aulas deste curso que cobrem cada um. Os nomes dos tópicos estão como no original, em
-        inglês. No fim de cada roteiro, tópicos que a versão online acrescenta.
+        inglês. No fim dos roteiros AI Engineer e Claude Code, os tópicos que a versão online acrescenta ao PDF.
       </p>
       <div className="seg rm-tabs" role="tablist" aria-label="Roteiro">
         {ROADMAPS.map((r) => (
